@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="320" viewBox="0 0 260 320" preserveAspectRatio="xMidYMid slice">
+  <!-- graffiti 3la l'bab l'isser -->
+  <g fill="none" stroke="#0a0a0a" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="5" transform="translate(40 40) rotate(-10)"><path fill="#ffc72c" d="M0 50 L8 8 L30 34 L46 0 L62 34 L84 8 L92 50 Z"/><path d="M18 50v18M48 50v28M76 50v12" stroke-width="4"/></g>
+    <path stroke-width="4" d="M30 250c18-30 28 22 44-8s18 22 38-10 14 30 34 2"/>
+    <path stroke-width="4" d="M190 50l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/>
+    <path stroke-width="5" fill="#e2252b" d="M200 200l-20 38h22l-16 40 38-50h-24l14-28z"/>
+  </g>
+  <g fill="#0a0a0a"><circle cx="150" cy="120" r="4"/><circle cx="162" cy="130" r="2.4"/><circle cx="140" cy="134" r="2"/><circle cx="60" cy="290" r="3"/><circle cx="72" cy="298" r="1.8"/></g>
+</svg>

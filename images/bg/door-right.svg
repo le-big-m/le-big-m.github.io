@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="320" viewBox="0 0 260 320" preserveAspectRatio="xMidYMid slice">
+  <!-- graffiti 3la l'bab l'imin -->
+  <g fill="none" stroke="#0a0a0a" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="5" transform="translate(190 70)"><circle r="38" fill="#ffc72c"/><path d="M-19-15l12 12M-7-15l-12 12M7-15l12 12M19-15l-12 12M-19 13c12 14 26 14 38 0"/></g>
+    <g stroke="#e2252b"><path stroke-width="6" d="M40 260c40-40 90-46 140-16"/><path stroke-width="6" d="M164 226l18 18-24 8"/></g>
+    <path stroke-width="4" d="M50 50l5 13 13 5-13 5-5 13-5-13-13-5 13-5zM210 180l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+  </g>
+  <g fill="#0a0a0a"><circle cx="90" cy="150" r="4"/><circle cx="102" cy="160" r="2.4"/><circle cx="80" cy="164" r="2"/><circle cx="220" cy="290" r="3"/></g>
+</svg>

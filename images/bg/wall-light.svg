@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
+  <!-- 7ayt brique + graffiti (dark). Tile kayt3awed. -->
+  <defs>
+    <pattern id="brick" width="90" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 0.5h90M0 20.5h90M0.5 0v20M45.5 20v20" stroke="#000000" stroke-opacity=".05" stroke-width="2" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="480" fill="url(#brick)"/>
+
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <!-- crown + drips -->
+    <g stroke="#e2252b" stroke-opacity=".14" stroke-width="6" transform="translate(70 70) rotate(-8)">
+      <path d="M0 60 L10 10 L35 40 L55 0 L75 40 L100 10 L110 60 Z"/>
+      <path d="M22 60v22M58 60v34M92 60v16" stroke-width="5"/>
+    </g>
+    <!-- big outline tag -->
+    <g transform="translate(300 160) rotate(-10)" stroke="#1c2a6e" stroke-opacity=".1" stroke-width="5">
+      <text x="0" y="0" font-family="Impact,'Arial Black',sans-serif" font-size="110" font-style="italic" letter-spacing="4">BIG M</text>
+    </g>
+    <!-- scribble tag -->
+    <path stroke-opacity=".07" stroke-width="4" d="M470 360c20-40 30 30 50-10s20 30 45-15 15 40 40 0c10-20 25 10 40-5M480 380c60 8 120 0 170-14"/>
+    <!-- arrow -->
+    <path stroke-opacity=".07" stroke-width="7" d="M60 360c60-50 130-60 200-20"/>
+    <path stroke-opacity=".07" stroke-width="7" d="M240 318l22 22-30 10"/>
+    <!-- X-eye smiley -->
+    <g stroke-opacity=".07" stroke-width="5" transform="translate(600 90)">
+      <circle r="44"/><path d="M-22-18l14 14M-8-18l-14 14M8-18l14 14M22-18l-14 14M-22 16c14 16 30 16 44 0"/>
+    </g>
+    <!-- lightning -->
+    <path stroke-opacity=".07" stroke-width="5" d="M210 30l-24 46h26l-20 48 46-60h-28l18-34z"/>
+    <!-- stars -->
+    <path stroke-opacity=".07" stroke-width="4" d="M400 40l6 16 16 6-16 6-6 16-6-16-16-6 16-6zM670 260l5 12 12 5-12 5-5 12-5-12-12-5 12-5zM30 220l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+    <!-- outline "LE BIG M" bubble -->
+    <g transform="translate(90 450) rotate(6)" stroke-opacity=".06" stroke-width="4">
+      <text font-family="Impact,'Arial Black',sans-serif" font-size="56" letter-spacing="5">LE BIG M</text>
+    </g>
+  </g>
+  <!-- spray dots -->
+  <g fill="#000" fill-opacity=".10">
+    <circle cx="560" cy="190" r="4"/><circle cx="572" cy="200" r="2.5"/><circle cx="548" cy="206" r="2"/><circle cx="566" cy="214" r="1.6"/><circle cx="580" cy="186" r="1.8"/>
+    <circle cx="150" cy="270" r="3.5"/><circle cx="162" cy="282" r="2"/><circle cx="140" cy="286" r="1.6"/><circle cx="172" cy="266" r="1.5"/>
+    <circle cx="380" cy="430" r="3"/><circle cx="392" cy="438" r="1.8"/><circle cx="370" cy="442" r="1.5"/>
+  </g>
+</svg>

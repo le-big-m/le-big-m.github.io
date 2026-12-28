@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="120" viewBox="0 0 60 120">
+  <!-- bombe dyal sbagha (rasm original) -->
+  <g stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round">
+    <rect x="22" y="4" width="14" height="10" rx="3" fill="#ffc72c"/>
+    <path d="M36 8h8" stroke-linecap="round"/>
+    <path d="M16 14h26l4 10H12z" fill="#d9d9d9"/>
+    <rect x="10" y="24" width="38" height="90" rx="8" fill="#e2252b"/>
+    <path d="M10 46h38M10 92h38" fill="none"/>
+    <rect x="16" y="54" width="26" height="30" rx="4" fill="#fbf3e8"/>
+  </g>
+  <path d="M22 62l4 14 4-10 4 10 4-14" fill="none" stroke="#1c2a6e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 30v76" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+</svg>
