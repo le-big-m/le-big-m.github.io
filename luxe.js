@@ -86,7 +86,7 @@
     // 3D dyal ay produit f ay blasa (fenêtre dyal l'produit): mount3D(element, produit)
     window.mount3D = (el, p) => import('./tryon.js?v=20261229c').then(async m => {
         const THREE = await m.loadThree();
-        const api = initStage(THREE, m, el);
+        const api = initStage(THREE, m, el, 1.3);
         api.setProduct(p);
         return api;
     });
@@ -136,7 +136,7 @@
         io.observe(stage);
     } else start();
 
-    function initStage(THREE, m, stage) {
+    function initStage(THREE, m, stage, zoom = 1) {
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
         renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -145,7 +145,7 @@
         stage.prepend(renderer.domElement);
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-        camera.position.set(0, 1.7, 9.2);
+        camera.position.set(0, 1.7 / zoom, 9.2 / zoom);   // zoom > 1: l'camera 9rib, l'produit kbir
         camera.lookAt(0, -0.05, 0);
 
         scene.add(new THREE.HemisphereLight(0xffffff, 0x202024, 1.1));
