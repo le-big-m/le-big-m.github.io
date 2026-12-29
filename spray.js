@@ -6,7 +6,7 @@
 //  Bach tbeddel les couleurs: SPRAY_COLORS
 // =====================================================================
 (function () {
-    const SPRAY_COLORS = ['#d8b45a', '#f3dfa2', '#ffffff', '#b8892e'];
+    const SPRAY_COLORS = ['#d4af37', '#f3e5c8', '#ffffff', '#b8902e'];
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const section = document.querySelector('.hero') || document.querySelector('.page-hero');
@@ -157,7 +157,7 @@
             const x = x0 + (x1 - x0) * within;
             const y = y0 + h * ((line + 0.55) / lines) + Math.sin(now / 40) * 6;
             can.style.transform = `translate(${x}px, ${y - 110}px) rotate(18deg)`;
-            color = line % 2 ? '#f3dfa2' : '#d8b45a';
+            color = line % 2 ? '#f3e5c8' : '#d4af37';
             spray(x - 6, y, 26, 40);
             title.style.setProperty('--spray-k', k.toFixed(3));
             if (k < 1) requestAnimationFrame(step);
