@@ -29,6 +29,10 @@ const UI_EN = {
     "La sélection": "The selection",
     "Les pièces du moment.": "Pieces of the moment.",
     "Le catalogue arrive bientôt.": "The catalog is coming soon.",
+    "Aperçu": "Preview",
+    "Bientôt": "Coming soon",
+    "Aperçu – les vrais modèles arrivent bientôt.": "Preview – the real styles are coming soon.",
+    "Écris-nous sur WhatsApp": "Message us on WhatsApp",
     "Bientôt en vitrine": "Coming soon to the vitrine",
     "Écris-nous sur WhatsApp pour voir les modèles disponibles.": "Message us on WhatsApp to see the available styles.",
     "Catégories": "Categories",
@@ -247,7 +251,10 @@ const NAME_EN = {
     'sc-perf': 'Perforated sport cap',
     'sc-reflect': 'Reflective cap',
 };
-function pName(p) { return IS_EN ? (NAME_EN[p.id] || p.name) : p.name; }
+function pName(p) {
+    if (p.preview) { const s = SECTIONS.find(x => x.section === p.section); return s ? sectionTitle(s) : p.name; }
+    return IS_EN ? (NAME_EN[p.id] || p.name) : p.name;
+}
 
 // ---------------------------------------------------------------------
 //  Détails (meta), tarjama b l9it3a: "Polarisées · UV400"
@@ -260,7 +267,7 @@ const META_EN = {
     "4 à 12 ans": "Ages 4 to 12", "Uni / imprimé": "Plain / printed", "Collection hiver": "Winter collection",
     "Combo au choix": "Mix & match combo",
     "Tailles 55 à 62 cm": "Sizes 55 to 62 cm", "Tailles 7 à 7 3/4": "Sizes 7 to 7 3/4",
-    "Brodé tout autour": "Embroidered all around", "Pirate & bateau": "Pirate & ship",
+    "Bientôt disponible": "Coming soon", "Brodé tout autour": "Embroidered all around", "Pirate & bateau": "Pirate & ship",
     "Dessous rose": "Pink undervisor", "Dessous gris": "Grey undervisor", "Dessous rouge": "Red undervisor",
     "Dessous bleu ciel": "Sky-blue undervisor", "Visière marron": "Brown visor", "Brodé 3D": "3D embroidery", "S/M": "S/M", "L/XL": "L/XL",
     "Boucle métal": "Metal buckle", "Beige": "Beige", "Marron": "Brown", "Légère": "Lightweight",

@@ -40,3 +40,27 @@ const SECTIONS = [
 // Produits li kaybanou f l page lwla – 7tt l id dyalhom hna
 const FEATURED = [
 ];
+
+// ---------------------------------------------------------------------
+//  MODE APERÇU (simulation): ila PRODUCTS khawi, kanbiyno des rsoum dyal
+//  casquettes w lunettes b "Aperçu", bla smiya, bla prix, w ma ytcommandawch.
+//  Mnin tzid produits 7a9i9iyin f PRODUCTS, had l'aperçu kaytm7a wa7do.
+// ---------------------------------------------------------------------
+const PREVIEW_MODE = PRODUCTS.length === 0;
+if (PREVIEW_MODE) {
+    const PREVIEW_ART = {
+        snapbacks: ['cp-snap-neon', 'cp-snap-palm', 'cp-snap-graff'],
+        shields:   ['sh-flamingo', 'sh-laser', 'sh-ice'],
+        fitted:    ['ft-crown', 'ft-flat'],
+        retro:     ['rt-round', 'rt-cateye', 'rt-heart'],
+        dad:       ['dad-smile', 'dad-cord'],
+        sport:     ['sp-run', 'sp-beach'],
+        trucker:   ['tr-sunset', 'tr-classic'],
+        fivepanel: ['fp-camp', 'fp-print'],
+        sportcap:  ['sc-run', 'sc-reflect']
+    };
+    Object.entries(PREVIEW_ART).forEach(([section, ids]) => ids.forEach(id => PRODUCTS.push({
+        id, section, brand: 'LE BIG M', name: 'Aperçu', meta: '',
+        price: null, image: null, badge: 'Aperçu', preview: true
+    })));
+}

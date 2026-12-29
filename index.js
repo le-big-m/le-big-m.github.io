@@ -134,10 +134,10 @@ function productCard(p, bgClass, delay) {
                 <h3><button class="title-btn" data-view="${escapeHtml(p.id)}" data-bg="${p.image ? '' : bgClass}">${escapeHtml(pName(p))}</button></h3>
                 <span class="product-meta">${escapeHtml(pMeta(p))}</span>
                 <div class="product-bottom">
-                    ${priceHtml}
+                    ${p.preview ? `<span class="soon-tag">${t('Bientôt')}</span>` : `${priceHtml}
                     <button class="btn-add" data-id="${escapeHtml(p.id)}" aria-label="${t('Ajouter')} ${escapeHtml(pName(p))}">
                         <span class="material-symbols-outlined">add_shopping_cart</span><span class="lbl">${t('Ajouter')}</span>
-                    </button>
+                    </button>`}
                 </div>
             </div>
         </li>`;
@@ -173,7 +173,7 @@ renderHomeGrid('featured-best', p => p.badge === 'Best seller', 4);
 // ---------------------------------------------------------------------
 function carouselCard(p, i, clone) {
     const tab = clone ? ' tabindex="-1"' : '';
-    const price = p.price == null ? `<span class="pc-price muted">${t('Prix sur')} WhatsApp</span>` : `<span class="pc-price">${p.price} ${STORE.currency}</span>`;
+    const price = p.preview ? `<span class="pc-price muted">${t('Bientôt')}</span>` : p.price == null ? `<span class="pc-price muted">${t('Prix sur')} WhatsApp</span>` : `<span class="pc-price">${p.price} ${STORE.currency}</span>`;
     return `<li class="pc-card"${clone ? ' aria-hidden="true"' : ''}>
         <button class="pc-media ${p.image ? '' : 'placeholder ' + bgFor(p, i)}" type="button" data-view="${escapeHtml(p.id)}"${tab} aria-label="${t('Voir')} ${escapeHtml(pName(p))}">
             ${badgeHtml(p)}${productVisual(p)}
@@ -194,7 +194,10 @@ function initCarousel() {
         return;
     }
     // tsawer l'7a9i9iyin l'ewlin, mn ba3d les dessins; max 16 bach ykoun khfif
-    const items = list.filter(p => p.image).concat(list.filter(p => !p.image)).slice(0, 16);
+    let items = list.filter(p => p.image).concat(list.filter(p => !p.image));
+    // f l'aperçu: casquette, lunettes, casquette... bach ykoun mkhellet
+    if (typeof PREVIEW_MODE !== 'undefined' && PREVIEW_MODE) { const c = items.filter(p => !SHADE_SECTIONS.includes(p.section)), s = items.filter(p => SHADE_SECTIONS.includes(p.section)); items = []; while (c.length || s.length) { if (c.length) items.push(c.shift()); if (s.length) items.push(s.shift()); } }
+    items = items.slice(0, 16);
     const one = items.map((p, i) => carouselCard(p, i, false)).join('');
     track.innerHTML = one + items.map((p, i) => carouselCard(p, i, true)).join('');
 
@@ -246,7 +249,7 @@ document.querySelectorAll('.cat-art[data-art]').forEach(el => {
 });
 document.querySelectorAll('[data-count]').forEach(el => {
     const fam = FAMILY[el.dataset.count] || [];
-    const n = typeof PRODUCTS !== 'undefined' ? PRODUCTS.filter(p => fam.includes(p.section)).length : 0;
+    const n = typeof PRODUCTS !== 'undefined' ? PRODUCTS.filter(p => !p.preview && fam.includes(p.section)).length : 0;
     el.textContent = n ? `${n} ${t('produits')}` : '';
 });
 
@@ -260,7 +263,7 @@ if (productsRoot && typeof PRODUCTS !== 'undefined') {
             <section class="product-section" data-section="${sec.section}" id="sec-${sec.section}">
                 <div class="section-head">
                     <h2><span class="section-emoji">${sec.emoji}</span>${sectionTitle(sec)}</h2>
-                    <span class="count">${items.length} ${t(items.length > 1 ? 'produits' : 'produit')}</span>
+                    <span class="count">${PREVIEW_MODE ? t('Aperçu') : items.length + ' ' + t(items.length > 1 ? 'produits' : 'produit')}</span>
                 </div>
                 <ul class="product-grid">
                     ${items.map((p, i) => productCard(p, sec.bg[i % sec.bg.length], i % 4)).join('')}
@@ -397,7 +400,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart();
 function cartEntries() {
     return Object.entries(cart)
         .map(([id, qty]) => ({ product: findProduct(id), qty }))
-        .filter(e => e.product && e.qty > 0);
+        .filter(e => e.product && !e.product.preview && e.qty > 0);
 }
 
 function updateCount(bump) {
@@ -481,6 +484,7 @@ document.addEventListener('click', e => {
     const btn = e.target.closest('.btn-add');
     if (!btn || !btn.dataset.id) return;
     const id = btn.dataset.id;
+    const prod = findProduct(id); if (prod && prod.preview) return;   // l'aperçu ma kaytcommandach
     cart[id] = (cart[id] || 0) + 1;
     saveCart();
     updateCount(true);
@@ -561,13 +565,18 @@ function openQuickView(id, bgClass) {
         <span class="product-brand">${escapeHtml(pBrand(p))}</span>
         <h2>${escapeHtml(pName(p))}</h2>
         ${p.meta ? `<p class="qv-meta">${escapeHtml(pMeta(p))}</p>` : ''}
+        ${p.preview ? `
+        <div class="qv-price"><span class="qv-ask">${t('Aperçu – les vrais modèles arrivent bientôt.')}</span></div>
+        <div class="qv-actions">
+            <a class="btn-whatsapp" href="${waLink('Salam LE BIG M 👋')}" target="_blank" rel="noopener">${WA_SVG}${t('Écris-nous sur WhatsApp')}</a>
+        </div>` : `
         <div class="qv-price">${p.price == null ? '<span class="qv-ask">' + t('Prix et couleurs – demandez-nous sur WhatsApp') + '</span>' : priceBlock(p)}</div>
         <div class="qv-actions">
             <button class="btn btn-dark btn-add qv-add" data-id="${escapeHtml(p.id)}">
                 <span class="material-symbols-outlined">add_shopping_cart</span><span class="lbl">${t('Ajouter')}</span>
             </button>
             <a class="btn-whatsapp" href="${askPriceLink(p)}" target="_blank" rel="noopener">${WA_SVG}${t('Demander le prix')}</a>
-        </div>
+        </div>`}
         <ul class="qv-perks">
             <li><span class="material-symbols-outlined">storefront</span>${t('Essayage possible en boutique')}</li>
             <li><span class="material-symbols-outlined">chat</span>${t('Réponse rapide sur WhatsApp')}</li>
