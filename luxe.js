@@ -150,13 +150,13 @@
 
         scene.add(new THREE.HemisphereLight(0xffffff, 0x202024, 1.1));
         const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(2.5, 4, 3); scene.add(key);
-        const rim = new THREE.DirectionalLight(0xece6da, 2.2); rim.position.set(-3, 2, -3); scene.add(rim);
+        const rim = new THREE.DirectionalLight(0xffffff, 2.2); rim.position.set(-3, 2, -3); scene.add(rim);
         const fill = new THREE.PointLight(0xffffff, 6, 12); fill.position.set(0, 1, 4); scene.add(fill);
 
         // socle dahabi
         const ped = new THREE.Group();
         const top = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.6, 0.12, 64), new THREE.MeshStandardMaterial({ color: 0x141416, roughness: 0.35, metalness: 0.4 }));
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.58, 0.025, 12, 96), new THREE.MeshStandardMaterial({ color: 0x5f7d63, roughness: 0.25, metalness: 1, emissive: 0x1e2e20 }));
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.58, 0.025, 12, 96), new THREE.MeshStandardMaterial({ color: 0xf5f5f5, roughness: 0.25, metalness: 1, emissive: 0x222222 }));
         ring.rotation.x = Math.PI / 2; ring.position.y = 0.06;
         const base = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.75, 0.5, 64), new THREE.MeshStandardMaterial({ color: 0x0c0c0e, roughness: 0.6, metalness: 0.2 }));
         base.position.y = -0.31;
@@ -179,6 +179,8 @@
             const isCap = ['snapbacks', 'fitted', 'dad', 'trucker', 'fivepanel', 'sportcap'].includes(p.section);
             const c = (typeof VITRINE_COLORS !== 'undefined' && VITRINE_COLORS[p.id]) || null;
             const obj = isCap ? m.buildCap(THREE, p, c) : m.buildGlasses(THREE, p, c);
+            // l'aperçu: bid w k7el
+            if (p.preview) obj.traverse(o => [].concat(o.material || []).forEach(mt => { if (mt.color) { const l = mt.color.r * .299 + mt.color.g * .587 + mt.color.b * .114; mt.color.setRGB(l, l, l); } }));
             // n-centriw l'modèle w nkebrouh 3la 9ed l'socle
             const box = new THREE.Box3().setFromObject(obj);
             const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());

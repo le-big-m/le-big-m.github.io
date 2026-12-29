@@ -47,6 +47,7 @@ const FEATURED = [
 //  Mnin tzid produits 7a9i9iyin f PRODUCTS, had l'aperçu kaytm7a wa7do.
 // ---------------------------------------------------------------------
 const PREVIEW_MODE = PRODUCTS.length === 0;
+if (PREVIEW_MODE) document.documentElement.classList.add('preview-mode');
 if (PREVIEW_MODE) {
     const PREVIEW_ART = {
         snapbacks: ['cp-snap-neon', 'cp-snap-palm', 'cp-snap-graff'],
