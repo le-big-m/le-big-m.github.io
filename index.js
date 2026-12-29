@@ -430,9 +430,6 @@ function openQuickView(id, bgClass) {
             </button>
             <a class="btn-whatsapp" href="${askPriceLink(p)}" target="_blank" rel="noopener">${WA_SVG}${t('Demander le prix')}</a>
         </div>
-        <button class="btn btn-tryon" type="button" data-tryon="${escapeHtml(p.id)}">
-            <span class="material-symbols-outlined">photo_camera</span>${t('Essayer en 3D avec la caméra')}
-        </button>
         <ul class="qv-perks">
             <li><span class="material-symbols-outlined">storefront</span>${t('Essayage possible en boutique')}</li>
             <li><span class="material-symbols-outlined">chat</span>${t('Réponse rapide sur WhatsApp')}</li>
