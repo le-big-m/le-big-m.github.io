@@ -166,6 +166,9 @@
                 title.classList.remove('spraying');
                 title.classList.add('sprayed');
                 can.classList.remove('show');
+                // l'ghbra dyal sbagha katmchi bach l'hero yb9a n9i
+                canvas.style.transition = 'opacity .9s ease'; canvas.style.opacity = '0';
+                setTimeout(() => { ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.style.opacity = ''; }, 950);
             }
         }
         requestAnimationFrame(step);
