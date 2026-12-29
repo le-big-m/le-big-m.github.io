@@ -152,12 +152,7 @@ const featuredRoot = document.getElementById('featured');
 if (featuredRoot && typeof PRODUCTS !== 'undefined') {
     const ids = (typeof FEATURED !== 'undefined' && FEATURED.length) ? FEATURED : PRODUCTS.slice(0, 7).map(p => p.id);
     const items = ids.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
-    featuredRoot.innerHTML = items.map((p, i) => productCard(p, bgFor(p, i), i % 4)).join('') + `
-        <li class="product-card ask-card reveal">
-            <h3>${t('Et bien plus en boutique…')}</h3>
-            <p>${t('Voir tout le catalogue ou demandez-nous directement.')}</p>
-            <a class="btn-whatsapp" href="produits.html">${t('Tout voir')}</a>
-        </li>`;
+    featuredRoot.innerHTML = items.map((p, i) => productCard(p, bgFor(p, i), i % 4)).join('');
 }
 
 // Full catalogue (products page)
@@ -470,7 +465,7 @@ document.addEventListener('click', e => {
 //  Bach tbeddel chno kayban f kol raf, bddel les sections hna.
 // ---------------------------------------------------------------------
 const SHELF_ROWS = [
-    { label: 'Casquettes',         sections: ['snapbacks', 'fitted', 'dad', 'trucker', 'fivepanel', 'sportcap'], speed: 46 },
+    { label: 'Casquettes',         sections: ['snapbacks', 'fitted', 'dad', 'trucker', 'fivepanel', 'sportcap'], speed: 46, photos: true },
     { label: 'Lunettes',           sections: ['shields', 'retro', 'sport'], speed: 34, reverse: true }
 ];
 
@@ -485,6 +480,7 @@ if (cabinet && shelvesRoot && typeof PRODUCTS !== 'undefined') {
 
     shelvesRoot.innerHTML = SHELF_ROWS.map(row => {
         let items = PRODUCTS.filter(p => row.sections.includes(p.section));
+        if (row.photos) { const ph = items.filter(p => p.image); if (ph.length >= 6) items = ph; }   // raf d les casquettes: ghir tsawer real
         while (items.length && items.length < 10) items = items.concat(items);   // 3mmer r-raf
         return `
             <div class="shelf ${row.reverse ? 'reverse' : ''}" style="--speed:${row.speed}s">

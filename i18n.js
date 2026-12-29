@@ -25,7 +25,7 @@ const UI_EN = {
     "Caps & shades · El Qliaa": "Caps & shades · El Qliaa",
     "Lunettes de soleil": "Sunglasses",
     "pour les jours de fête.": "for party days.",
-    "Des caps et des shades qui mettent l’ambiance 😎🔥": "Caps and shades that bring the vibe 😎🔥",
+    "Des caps et des shades qui mettent l’ambiance.": "Caps and shades that bring the vibe.",
     "Voir les shades": "Shop the shades",
     "Commander sur WhatsApp": "Order on WhatsApp",
     "protection": "protection",
@@ -85,7 +85,7 @@ const UI_EN = {
     "Nouveaux modèles chaque semaine": "New styles every week",
     // CTA
     "Une question sur un modèle ? Écris-nous sur WhatsApp.": "Question about a style? Text us on WhatsApp.",
-    "On répond vite, promis 😎": "We reply fast, promise 😎",
+    "On répond vite, promis.": "We reply fast, promise.",
     "Écrire sur WhatsApp": "Message us on WhatsApp",
     "Tu cherches un modèle précis ?": "Looking for a specific style?",
     // footer

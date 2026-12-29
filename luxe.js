@@ -20,12 +20,12 @@
             const sec = (tile.getAttribute('href') || '').split('#')[1];
             const p = byId(TILE_ART[sec]);
             const em = tile.querySelector('.emoji');
-            if (p && em) { em.innerHTML = vitrineArt(p); em.classList.add('has-art'); }
+            if (p && em) { em.innerHTML = vitrineDrawing(p); em.classList.add('has-art'); }
         });
         const figs = document.querySelectorAll('.store-photos figure.ph span');
         ['sh-flamingo', 'cp-snap-logo'].forEach((id, i) => {
             const p = byId(id);
-            if (p && figs[i]) { figs[i].innerHTML = vitrineArt(p); figs[i].classList.add('has-art'); }
+            if (p && figs[i]) { figs[i].innerHTML = vitrineDrawing(p); figs[i].classList.add('has-art'); }
         });
     }
 
@@ -93,7 +93,7 @@
     let idx = 0, api = null;
 
     const dots = $('sr-dots');
-    dots.innerHTML = items.map((p, i) => `<button type="button" data-i="${i}" aria-label="${nm(p).replace(/"/g, '&quot;')}">${hasArt ? vitrineArt(p) : ''}</button>`).join('');
+    dots.innerHTML = items.map((p, i) => `<button type="button" data-i="${i}" aria-label="${nm(p).replace(/"/g, '&quot;')}">${hasArt ? vitrineDrawing(p) : ''}</button>`).join('');
 
     function show(i) {
         idx = (i + items.length) % items.length;
@@ -102,7 +102,7 @@
         $('sr-name').textContent = nm(p);
         $('sr-meta').textContent = typeof pMeta === 'function' ? pMeta(p) : (p.meta || '');
         dots.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === idx));
-        if (hasArt && !api) $('sr-fallback').innerHTML = vitrineArt(p);
+        if (hasArt && !api) $("sr-fallback").innerHTML = vitrineDrawing(p);
         if (api) api.setProduct(p);
     }
     dots.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) show(+b.dataset.i); });

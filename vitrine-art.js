@@ -263,3 +263,6 @@ function wearerSvg(p) {
         ${product}
     </svg>`;
 }
+
+// rsem dima (bla tswira), bach les carrés, showroom w les miniatures ykounou kifkif
+function vitrineDrawing(p) { return vitrineArt(Object.assign({}, p, { image: null })); }
