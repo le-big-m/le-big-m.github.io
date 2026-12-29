@@ -556,10 +556,22 @@ function openQuickView(id, bgClass) {
     const media = document.getElementById('qv-media');
     media.className = 'qv-media ' + (p.image ? '' : 'placeholder ' + (bgClass || ''));
     // ila ma kantch tswira: chakhsiya labsa l'produit + rasm sghir dyal l'produit
-    media.innerHTML = badgeHtml(p) + (!p.image && typeof wearerSvg === 'function'
-        ? `<div class="qv-wear">${wearerSvg(p)}</div><div class="qv-thumb">${vitrineArt(p)}</div><span class="qv-wear-cap">${t('Porté par notre modèle')}</span>`
+    // ila ma kantch tswira: l'produit kaydour f 3D (luxe.js mount3D), w t9der tdourou b sbe3k
+    if (qv3d) { qv3d.destroy(); qv3d = null; }
+    const use3d = !p.image && !p.spin && typeof window.mount3D === 'function';
+    media.innerHTML = badgeHtml(p) + (use3d
+        ? `<div class="qv-3d" id="qv-3d"><div class="qv-3d-fallback">${vitrineArt(p)}</div><span class="showroom-hint"><span class="material-symbols-outlined">360</span>${t('Glisse pour tourner')}</span></div>`
         : (p.spin ? spinHtml(p) : productVisual(p)));
     if (p.spin) initSpin(media.querySelector('[data-spin]'));
+    if (use3d) {
+        const el = document.getElementById('qv-3d'), want = p.id;
+        window.mount3D(el, p).then(api => {
+            // ila tsddat l'fenêtre wla tbddel l'produit 9bel ma ytcharja
+            if (qv.hidden || !el.isConnected || want !== p.id) { api.destroy(); return; }
+            qv3d = api;
+            el.classList.add('ready');
+        }).catch(() => { /* bla internet: kayb9a r-rasm */ });
+    }
     document.getElementById('qv-body').innerHTML = `
         <span class="qv-pet">${SECTION_EMOJI[p.section] || '🛍️'} ${(IS_EN ? SECTION_TITLE_EN[p.section] : SECTION_LABEL[p.section]) || ''}</span>
         <span class="product-brand">${escapeHtml(pBrand(p))}</span>
@@ -586,8 +598,10 @@ function openQuickView(id, bgClass) {
     document.body.style.overflow = 'hidden';
 }
 
+let qv3d = null;
 function closeQuickView() {
     if (qv.hidden) return;
+    if (qv3d) { qv3d.destroy(); qv3d = null; }
     qv.classList.remove('open');
     document.body.style.overflow = '';
     setTimeout(() => { qv.hidden = true; }, 250);

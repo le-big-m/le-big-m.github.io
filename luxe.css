@@ -727,3 +727,15 @@ main > .brand-section{padding-block:var(--s-8)!important}
 .shop-empty{max-width:560px;margin:var(--s-6) auto}
 .shelf.empty .shelf-track{animation:none!important;transform:none!important;width:100%!important;justify-content:center}.shelf.empty .shelf-soon{width:100%;justify-content:center;padding-top:22px}
 .soon-tag{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(234,231,225,.18);color:var(--grey);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---- 3D f l'fenêtre dyal l'produit ---- */
+.qv-media:has(.qv-3d){padding:0!important;background:var(--charcoal)!important;background-image:none!important}
+.qv-3d{position:relative;width:100%;height:100%;min-height:320px;aspect-ratio:1/1;cursor:grab;touch-action:pan-y;overflow:hidden}
+.qv-3d:active{cursor:grabbing}
+.qv-3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.qv-3d-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .4s}
+.qv-3d-fallback svg{width:62%;height:auto}
+.qv-3d.ready .qv-3d-fallback{opacity:0;pointer-events:none}
+.qv-3d .showroom-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.qv-3d .showroom-hint .material-symbols-outlined{font-size:18px}

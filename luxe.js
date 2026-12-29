@@ -83,6 +83,14 @@
     // ---- 4) Showroom 3D ----
     // Bddel had l'liste bach tkhtar chno kaydour f l'showroom.
     const SHOWROOM_IDS = ['cp-snap-neon', 'sh-laser', 'tr-sunset', 'rt-cateye', 'ft-crown', 'sh-flamingo', 'dad-smile', 'rt-round'];
+    // 3D dyal ay produit f ay blasa (fenêtre dyal l'produit): mount3D(element, produit)
+    window.mount3D = (el, p) => import('./tryon.js?v=20261229c').then(async m => {
+        const THREE = await m.loadThree();
+        const api = initStage(THREE, m, el);
+        api.setProduct(p);
+        return api;
+    });
+
     const stage = document.getElementById('sr-stage');
     if (!stage || typeof PRODUCTS === 'undefined') return;
     let items = SHOWROOM_IDS.map(byId).filter(Boolean);
@@ -119,7 +127,7 @@
     // l'3D kaytcharja ghir mnin l'showroom kayqrab ybane
     const start = () => import('./tryon.js?v=20261229c').then(async m => {
         const THREE = await m.loadThree();
-        api = initStage(THREE, m);
+        api = initStage(THREE, m, stage);
         $('sr-fallback').innerHTML = '';
         api.setProduct(items[idx]);
     }).catch(() => { /* bla internet: kayb9a r-rasm */ });
@@ -128,7 +136,7 @@
         io.observe(stage);
     } else start();
 
-    function initStage(THREE, m) {
+    function initStage(THREE, m, stage) {
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
         renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -215,6 +223,7 @@
 
         let last = performance.now();
         const loop = now => {
+            if (dead) return;
             requestAnimationFrame(loop);
             const dt = Math.min(0.05, (now - last) / 1000); last = now;
             if (!visible) return;
@@ -235,7 +244,10 @@
             ring.material.emissiveIntensity = 0.8 + Math.sin(now / 600) * 0.3;
             renderer.render(scene, camera);
         };
+        let dead = false;
         requestAnimationFrame(loop);
-        return { setProduct };
+        // n7iydo kolchi mnin katsedd l'fenêtre (bach ma yb9awch WebGL kaykhdmo)
+        const destroy = () => { dead = true; try { renderer.dispose(); renderer.forceContextLoss(); } catch (e) {} renderer.domElement.remove(); };
+        return { setProduct, destroy };
     }
 })();
