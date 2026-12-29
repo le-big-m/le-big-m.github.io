@@ -752,3 +752,124 @@ main > .brand-section{padding-block:var(--s-8)!important}
 /* l'aperçu b l'bid w l'k7el */
 .preview-mode .pc-media svg,.preview-mode .product-image svg,.preview-mode .cat-art svg,.preview-mode .shelf svg,
 .preview-mode .qv-3d-fallback svg,.preview-mode .qv-thumb svg,.preview-mode .qv-wear svg{filter:grayscale(1)}
+
+/* =====================================================================
+   COLOR SYSTEM — Black & White Streetwear
+   #111111 black · #242424 charcoal · #F5F5F2 soft white · #FFFFFF white
+   #E5E5E5 light grey · #A5A5A5 medium grey · #8D2929 burgundy (tiny highlights only)
+   Dark surfaces: hero, vitrine, showroom, footer. Light: header, products,
+   categories, brand, boutique, ordering.
+   --ink = surface · --cream = text · --charcoal = card · --burgundy = contrast fill
+   ===================================================================== */
+:root{--ink:#111111;--charcoal:#242424;--cream:#F5F5F2;--grey:#A5A5A5;--burgundy:#F5F5F2;--burgundy-hover:#E5E5E5;--accent:#8D2929;--line:rgba(245,245,242,.12)}
+body{background:#111111!important;color:#F5F5F2!important}
+
+/* light scopes: inverse vars, every rule built on them follows */
+.site-header,#selection,#categories,#marque,#boutique,#commander,.chips-bar,.products-wrap{
+  --ink:#F5F5F2;--charcoal:#FFFFFF;--cream:#111111;--grey:#5C5C5C;--burgundy:#111111;--burgundy-hover:#242424;--line:#E5E5E5;color:#111111}
+.site-header{background:rgba(245,245,242,.96)!important;border-bottom:1px solid #E5E5E5!important}
+#selection,#boutique,.chips-bar,.products-wrap{background:#F5F5F2!important}
+#categories,#marque{background:#FFFFFF!important;--ink:#FFFFFF;--charcoal:#F5F5F2}
+#commander{background:#E5E5E5!important;--ink:#E5E5E5;--charcoal:#FFFFFF}
+.intro,.hero,.page-hero{background:#111111!important}
+.vitrine-section{background:#111111!important;border-top:0!important}
+main > .showroom{background:#242424!important}
+main > .showroom .showroom-stage{background:#111111!important;border-color:rgba(245,245,242,.08)!important}
+.site-footer{background:#111111!important;border-top:0!important}
+.vitrine-section,.brand-section{border-top:0!important}
+
+/* header on light */
+.site-header .brand .logo-svg,.site-header:not(.scrolled) .brand .logo-svg{filter:none!important;color:#111111!important}
+.site-header .nav-links a{color:#111111!important}
+.site-header .nav-links a.active,.site-header .nav-links a:hover{background:#E5E5E5!important;color:#111111!important}
+@media (max-width:860px){.site-header .nav-links{background:rgba(245,245,242,.98)!important;border-bottom:1px solid #E5E5E5!important}}
+.site-header .icon-btn,.site-header .lang-btn,.site-header .menu-toggle{color:#111111!important;border-color:rgba(17,17,17,.18)!important;background:transparent!important}
+.site-header .icon-btn:hover,.site-header .lang-btn:hover,.site-header .menu-toggle:hover{border-color:#111111!important}
+.site-header .cart-btn{background:#111111!important;border-color:#111111!important;color:#FFFFFF!important}
+.site-header .cart-btn:hover{background:#242424!important}
+.site-header .cart-btn .cart-count{background:#FFFFFF!important;color:#111111!important}
+.topbar{background:#111111!important;color:#A5A5A5!important}
+.topbar a,.topbar .material-symbols-outlined{color:#F5F5F2!important}
+
+/* buttons: contrast fill + matching text, on both surfaces */
+.btn-primary,.btn-add,.qv-add{background:var(--burgundy)!important;border-color:var(--burgundy)!important;color:var(--ink)!important;transition:background-color .2s,color .2s,border-color .2s}
+.btn-primary:hover,.btn-add:hover,.qv-add:hover{background:var(--burgundy-hover)!important;border-color:var(--burgundy-hover)!important}
+.btn-whatsapp{background:var(--burgundy)!important;border-color:var(--burgundy)!important;color:var(--ink)!important}
+.btn-whatsapp:hover{background:var(--burgundy-hover)!important}
+.btn-whatsapp svg,.btn-whatsapp .wa-icon{color:currentColor!important;fill:currentColor!important}
+.btn-outline,.btn-ghost-light,.btn-dark{background:transparent!important;color:var(--cream)!important;border:1px solid var(--cream)!important}
+.btn-outline:hover,.btn-ghost-light:hover,.btn-dark:hover{background:var(--cream)!important;color:var(--ink)!important}
+.wa-float{background:#111111!important;color:#FFFFFF!important;border:1px solid rgba(245,245,242,.25)!important}
+.wa-float svg{color:#FFFFFF!important;fill:#FFFFFF!important}
+
+/* cards */
+.product-card,.cat-main,.step,.info-list li,.store-photos .ph,.ig-follow{background:var(--charcoal)!important;border:1px solid var(--line)!important}
+.product-card .product-image,.product-card .product-image.placeholder,.pc-media{background:var(--ink)!important}
+#selection .pc-media,.products-wrap .product-image{background:#E5E5E5!important}
+#categories .cat-main{background:#F5F5F2!important}
+#categories .cat-main:hover,#categories .cat-main:focus-visible{border-color:#111111!important}
+.cat-chip,.chip,.filter-btn,.soon-tag{border-color:var(--line)!important;color:var(--cream)!important}
+.chips-bar .chip,.cat-chip{border-color:rgba(17,17,17,.18)!important}
+.cat-chip:hover,.chip:hover{border-color:var(--cream)!important;background:transparent!important}
+.chip.active,.cat-chip.active,.filter-btn.active,.filter-btn[aria-pressed="true"]{background:var(--cream)!important;border-color:var(--cream)!important;color:var(--ink)!important}
+.badge{background:#111111!important;color:#FFFFFF!important}
+.vitrine-section .badge,main > .showroom .badge,.qv .badge{background:#FFFFFF!important;color:#111111!important}
+.pc-empty{border-color:var(--line)!important}
+.pc-empty .material-symbols-outlined{color:var(--cream)!important}
+.search-box,.search-input,input[type="search"],.page-hero .search{background:#242424!important;border-color:rgba(245,245,242,.12)!important;color:#F5F5F2!important}
+
+/* text */
+h2,.section-title h2{color:var(--cream)!important}
+.kicker{color:var(--grey)!important}
+.kicker::before,.kicker::after{background:var(--accent)!important}
+#commander .kicker,#commander .kicker::before,#commander .kicker::after{color:#5C5C5C!important}
+#commander .kicker::before,#commander .kicker::after{background:var(--accent)!important}
+#commander .section-title p,#commander .step p{color:#5C5C5C!important}
+#commander .step{background:#FFFFFF!important;border:1px solid #D6D6D6!important}
+#commander .step .ico{background:#111111!important;color:#FFFFFF!important}
+#commander .step .ico svg,#commander .step .ico .material-symbols-outlined{color:#FFFFFF!important;fill:#FFFFFF!important}
+.info-list .material-symbols-outlined{background:#111111!important;color:#FFFFFF!important}
+.info-list strong{color:#111111!important}
+.info-list a,.info-list span:not(.material-symbols-outlined){color:#5C5C5C!important}
+#marque .brand-logo{filter:none!important;color:#111111!important}
+#marque .brand-line{color:#111111!important}
+.cat-main > .material-symbols-outlined{background:#111111!important;color:#FFFFFF!important}
+
+/* dark sections keep white type */
+.site-footer h4,.site-footer h5{color:#A5A5A5!important}
+.site-footer a,.site-footer p{color:#F5F5F2!important}
+.site-footer a:hover{text-decoration-color:var(--accent)!important}
+
+/* 3D controls on charcoal */
+.showroom-dots button{background:#111111!important;border-color:rgba(245,245,242,.1)!important}
+.showroom-dots button.on{border-color:#F5F5F2!important}
+.showroom-nav,.showroom-hint{background:rgba(17,17,17,.88)!important;color:#F5F5F2!important;border-color:rgba(245,245,242,.16)!important}
+
+/* focus */
+:focus-visible{outline-color:currentColor!important}
+/* header: soft white in every state */
+.site-header,.site-header.scrolled,.site-header:not(.scrolled){background:#F5F5F2!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.site-header .icon-btn,.site-header .lang-btn,.site-header .menu-toggle,
+.site-header:not(.scrolled) .icon-btn,.site-header:not(.scrolled) .lang-btn,.site-header:not(.scrolled) .menu-toggle{color:#111111!important;border:1px solid rgba(17,17,17,.18)!important;background:transparent!important;text-shadow:none!important}
+.site-header .lang-btn:hover,.site-header:not(.scrolled) .lang-btn:hover{background:#111111!important;color:#FFFFFF!important}
+.site-header .cart-btn,.site-header:not(.scrolled) .cart-btn{background:#111111!important;color:#FFFFFF!important;border:1px solid #111111!important;box-shadow:none!important}
+.site-header .nav-links a,.site-header:not(.scrolled) .nav-links a{color:#111111!important;text-shadow:none!important}
+.site-header .nav-links a:hover,.site-header:not(.scrolled) .nav-links a:hover{background:#E5E5E5!important;color:#111111!important}
+.site-header .nav-links a.active,.site-header:not(.scrolled) .nav-links a.active{background:transparent!important;color:#111111!important;box-shadow:inset 0 -2px 0 var(--accent)!important}
+.preview-mode .showroom svg,.preview-mode .showroom-dots svg{filter:grayscale(1)}
+#commander{color:#111111!important}
+#commander h2,#commander .step h3,#commander .section-title h2{color:#111111!important}
+@media (max-width:860px){.site-header .nav-links,.site-header .nav-links.open{background:#F5F5F2!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 12px 24px rgba(17,17,17,.12)!important}}
+/* old luxe vars follow the surface too */
+:root{--lx-bg:#111111;--lx-bg-2:#242424;--lx-card:#242424;--lx-card-2:#2e2e2e;--lx-gold:#F5F5F2;--lx-gold-2:#FFFFFF;--lx-text:#F5F5F2;--lx-muted:#A5A5A5;--lx-line:rgba(245,245,242,.12);--lx-line-2:rgba(245,245,242,.08)}
+.site-header,#selection,#categories,#marque,#boutique,#commander,.chips-bar,.products-wrap{
+  --lx-bg:#F5F5F2;--lx-bg-2:#FFFFFF;--lx-card:#FFFFFF;--lx-card-2:#F5F5F2;--lx-gold:#111111;--lx-gold-2:#242424;--lx-text:#111111;--lx-muted:#5C5C5C;--lx-line:#E5E5E5;--lx-line-2:#E5E5E5}
+.products-wrap .product-section h2,.products-wrap .section-head h2{color:#111111!important}
+.products-wrap .section-head .count{color:#5C5C5C!important}
+/* cart drawer: charcoal panel, white action */
+.cart-drawer{background:#242424!important}
+.cart-head{background:#111111!important}
+.cart-foot{background:#242424!important;border-top:1px solid rgba(245,245,242,.1)!important}
+.cart-foot .btn-whatsapp{background:#FFFFFF!important;color:#111111!important;border-color:#FFFFFF!important}
+.cart-foot a,.cart-foot button:not(.btn-whatsapp){color:#A5A5A5!important}
+@media (max-width:860px){.site-header .nav-links a.active{box-shadow:none!important;background:#E5E5E5!important;border-color:transparent!important}}

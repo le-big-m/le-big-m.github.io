@@ -8,7 +8,7 @@
 const VITRINE_COLORS = {
     // casquettes: crown (l'ras), brim (l'visière), accent (logo / détails)
     'cp-snap-logo':  { crown: '#151515', brim: '#151515', accent: '#1a1a1a' },
-    'cp-snap-neon':  { crown: '#f5f5f5', brim: '#1a1a1a', accent: '#0b0b0b' },
+    'cp-snap-neon':  { crown: '#2a2a2a', brim: '#111111', accent: '#f5f5f2' },
     'cp-snap-palm':  { crown: '#1f5e4a', brim: '#e9dcc0', accent: '#e9dcc0' },
     'cp-snap-graff': { crown: '#f2f2f2', brim: '#e2252b', accent: '#e2252b' },
     'cp-kids':       { crown: '#3b82f6', brim: '#ffffff', accent: '#ffffff' },
