@@ -552,6 +552,31 @@ function initSpin(root) {
     tick();
 }
 
+// tswira wa7da: katdour wa7dha f 3D (yemin w lisser), w t9der tjbedha b sbe3k
+function turnHtml(p) {
+    const alt = escapeHtml(pBrand(p) + ' ' + pName(p));
+    return `<div class="turn" data-turn aria-label="${alt}"><div class="turn-card"><img src="${escapeHtml(p.image)}" alt="${alt}" draggable="false"></div><span class="turn-shadow" aria-hidden="true"></span><span class="spin-hint"><span class="material-symbols-outlined">360</span>${t('Glisse pour tourner')}</span></div>`;
+}
+function initTurn(root) {
+    const card = root.querySelector('.turn-card'), sh = root.querySelector('.turn-shadow');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let t0 = performance.now(), off = 0, drag = null, auto = !reduce, resume;
+    const tick = now => {
+        if (!root.isConnected) return;
+        if (auto) off *= 0.96;
+        const ang = (auto ? 34 * Math.sin((now - t0) / 1300) : 0) + off;
+        const a = Math.max(-60, Math.min(60, ang));
+        card.style.transform = `rotateY(${a.toFixed(2)}deg)`;
+        sh.style.transform = `translateX(-50%) scaleX(${(1 - Math.abs(a) / 220).toFixed(3)})`;
+        requestAnimationFrame(tick);
+    };
+    root.addEventListener('pointerdown', e => { drag = { x: e.clientX, o: off }; auto = false; clearTimeout(resume); root.setPointerCapture(e.pointerId); root.classList.add('grabbing'); });
+    root.addEventListener('pointermove', e => { if (drag) off = drag.o + (e.clientX - drag.x) * 0.35; });
+    const end = () => { if (!drag) return; drag = null; root.classList.remove('grabbing'); resume = setTimeout(() => { t0 = performance.now(); auto = !reduce; }, 1800); };
+    root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end);
+    requestAnimationFrame(tick);
+}
+
 function openQuickView(id, bgClass) {
     const p = findProduct(id);
     if (!p) return;
@@ -563,8 +588,9 @@ function openQuickView(id, bgClass) {
     const use3d = !p.image && !p.spin && typeof window.mount3D === 'function';
     media.innerHTML = badgeHtml(p) + (use3d
         ? `<div class="qv-3d" id="qv-3d"><div class="qv-3d-fallback">${vitrineArt(p)}</div><span class="showroom-hint"><span class="material-symbols-outlined">360</span>${t('Glisse pour tourner')}</span></div>`
-        : (p.spin ? spinHtml(p) : productVisual(p)));
+        : (p.spin ? spinHtml(p) : p.image ? turnHtml(p) : productVisual(p)));
     if (p.spin) initSpin(media.querySelector('[data-spin]'));
+    else if (p.image) initTurn(media.querySelector('[data-turn]'));
     if (use3d) {
         const el = document.getElementById('qv-3d'), want = p.id;
         window.mount3D(el, p).then(api => {
