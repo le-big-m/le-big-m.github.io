@@ -147,13 +147,19 @@ function bgFor(p, i) {
     return sec ? sec.bg[i % sec.bg.length] : 'bg-1';
 }
 
-// Featured (home page)
-const featuredRoot = document.getElementById('featured');
-if (featuredRoot && typeof PRODUCTS !== 'undefined') {
-    const ids = (typeof FEATURED !== 'undefined' && FEATURED.length) ? FEATURED : PRODUCTS.slice(0, 7).map(p => p.id);
-    const items = ids.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
-    featuredRoot.innerHTML = items.map((p, i) => productCard(p, bgFor(p, i), i % 4)).join('');
+// Page l'ewla: Nouveautés (badge New/Drop) w Best sellers (badge Best seller), 8 w 4 produits
+function renderHomeGrid(rootId, test, max) {
+    const root = document.getElementById(rootId);
+    if (!root || typeof PRODUCTS === 'undefined') return;
+    let items = PRODUCTS.filter(test);
+    // caps b tswira l'ewlin, w n9te3 l 3adad kaml d star (4) bach ma tb9ach carte wa7edha
+    items = items.slice(0, max);
+    if (items.length > 4) items = items.slice(0, Math.floor(items.length / 4) * 4);
+    root.innerHTML = items.map((p, i) => productCard(p, bgFor(p, i), i % 4)).join('');
+    if (!items.length) root.closest('section').hidden = true;
 }
+renderHomeGrid('featured-new', p => p.badge === 'New' || p.badge === 'Drop', 8);
+renderHomeGrid('featured-best', p => p.badge === 'Best seller', 4);
 
 // Full catalogue (products page)
 const productsRoot = document.getElementById('products');

@@ -61,6 +61,10 @@ const UI_EN = {
     "Voir": "View",
     // featured
     "Hot right now": "Hot right now",
+    "Nouveautés": "New arrivals",
+    "Les derniers drops.": "The latest drops.",
+    "Best sellers": "Best sellers",
+    "Les plus demandés.": "Most wanted.",
     "Les plus chauds.": "The hottest picks.",
     "Tous les produits": "All products",
     "Et bien plus en boutique…": "And loads more in store…",
