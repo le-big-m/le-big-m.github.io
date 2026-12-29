@@ -7,14 +7,14 @@
 
 const VITRINE_COLORS = {
     // casquettes: crown (l'ras), brim (l'visière), accent (logo / détails)
-    'cp-snap-logo':  { crown: '#151515', brim: '#151515', accent: '#8d2929' },
-    'cp-snap-neon':  { crown: '#ff3d8b', brim: '#ffe14d', accent: '#111111' },
+    'cp-snap-logo':  { crown: '#151515', brim: '#151515', accent: '#5f7d63' },
+    'cp-snap-neon':  { crown: '#ece6da', brim: '#5f7d63', accent: '#161a17' },
     'cp-snap-palm':  { crown: '#1f5e4a', brim: '#e9dcc0', accent: '#e9dcc0' },
     'cp-snap-graff': { crown: '#f2f2f2', brim: '#e2252b', accent: '#e2252b' },
     'cp-kids':       { crown: '#3b82f6', brim: '#ffffff', accent: '#ffffff' },
     'ft-flat':       { crown: '#1c2a6e', brim: '#1c2a6e', accent: '#ffffff' },
     'ft-curve':      { crown: '#6b6b6b', brim: '#2a2a2a', accent: '#ffffff' },
-    'ft-crown':      { crown: '#111111', brim: '#111111', accent: '#8d2929' },
+    'ft-crown':      { crown: '#111111', brim: '#111111', accent: '#5f7d63' },
     'ft-stretch':    { crown: '#f1ede4', brim: '#f1ede4', accent: '#151515' },
     'cp-dad':        { crown: '#8a9a7b', brim: '#8a9a7b', accent: '#f1ede4' },
     'dad-smile':     { crown: '#f3d34a', brim: '#f3d34a', accent: '#151515' },
@@ -24,7 +24,7 @@ const VITRINE_COLORS = {
     'tr-sunset':     { crown: '#ff7a3c', brim: '#ff7a3c', accent: '#ffffff', mesh: '#ffc72c' },
     'tr-flames':     { crown: '#151515', brim: '#151515', accent: '#ff5a1f', mesh: '#151515' },
     'tr-party':      { crown: '#2bb3a3', brim: '#ffffff', accent: '#ffffff', mesh: '#ffffff' },
-    'fp-camp':       { crown: '#2f3b2f', brim: '#2f3b2f', accent: '#8d2929' },
+    'fp-camp':       { crown: '#2f3b2f', brim: '#2f3b2f', accent: '#5f7d63' },
     'fp-print':      { crown: '#c9542e', brim: '#c9542e', accent: '#f1ede4' },
     'fp-rope':       { crown: '#1c2a6e', brim: '#1c2a6e', accent: '#f1ede4' },
     'sc-run':        { crown: '#f4f4f4', brim: '#f4f4f4', accent: '#151515' },
@@ -34,7 +34,7 @@ const VITRINE_COLORS = {
     // New Era 59FIFTY: logo = l'7rouf li kayban 3la l'casquette, under = loun dyal t7t l'visière
     'ne-la-burgundy': { crown: '#7d1a26', brim: '#7d1a26', accent: '#f1e4c8', under: '#f4b6c8', logo: 'LA', patch: '#c9a24a' },
     'ne-ny-black':    { crown: '#121212', brim: '#121212', accent: '#ffffff', under: '#f4b6c8', logo: 'NY' },
-    'ne-tor-maroon':  { crown: '#6e1f2e', brim: '#6e1f2e', accent: '#1f3f7a', under: '#8f8f8f', logo: 'T', patch: '#8d2929' },
+    'ne-tor-maroon':  { crown: '#6e1f2e', brim: '#6e1f2e', accent: '#1f3f7a', under: '#8f8f8f', logo: 'T', patch: '#5f7d63' },
     'ne-ny-brown':    { crown: '#4a2e22', brim: '#4a2e22', accent: '#e9e3d6', under: '#9a9a9a', logo: 'NY' },
     'ne-la-green':    { crown: '#1f4f3a', brim: '#1f4f3a', accent: '#ffffff', under: '#8f8f8f', logo: 'LA' },
     'ne-as-burgundy': { crown: '#7a1c2a', brim: '#7a1c2a', accent: '#9fd3ff', under: '#f4b6c8', logo: "A's" },
@@ -46,12 +46,12 @@ const VITRINE_COLORS = {
     'ne-red-angel':   { crown: '#c8161e', brim: '#c8161e', accent: '#f1e4c8', under: '#8f8f8f', logo: '✦', patch: '#f1e4c8' },
 
     // lunettes: frame (l'cadre), lens (jouj louan dyal l'verre)
-    'sh-flamingo':   { frame: '#f4f4f4', lens: ['#ff5fa2', '#7a2cff'] },
+    'sh-flamingo':   { frame: '#ece6da', lens: ['#8fae8b', '#2f4a36'] },
     'sh-laser':      { frame: '#151515', lens: ['#ff3d3d', '#ffd23f', '#2ec4ff'] },
     'sh-midnight':   { frame: '#151515', lens: ['#2a2a2a', '#000000'] },
     'sh-ice':        { frame: '#e8eef5', lens: ['#9fe6ff', '#2b6fff'] },
     'sh-goggle':     { frame: '#151515', lens: ['#ffb347', '#ff3d8b'] },
-    'rt-round':      { frame: '#8d2929', lens: ['#6b4a2a', '#2a1a0e'] },
+    'rt-round':      { frame: '#5f7d63', lens: ['#6b4a2a', '#2a1a0e'] },
     'rt-y2k':        { frame: '#c0c0c0', lens: ['#ff8bd0', '#a35cff'] },
     'rt-square':     { frame: '#5a3a1e', lens: ['#3a2a1e', '#0e0a06'], tortoise: true },
     'rt-cateye':     { frame: '#c4161c', lens: ['#2a2a2a', '#000000'] },
@@ -93,7 +93,7 @@ function _capSvg(p, c) {
     }
     if (s === 'dad') extra += `<path d="M98 54 h7 v5 h-7z" fill="${c.accent}" opacity=".9"/>`;
     if (p.id === 'fp-rope') extra += `<path d="M30 57.5 Q50 54 70 57" fill="none" stroke="${c.accent}" stroke-width="2.2" stroke-dasharray="3 2"/>`;
-    if (s === 'fitted' || p.id === 'cp-snap-logo') extra += `<circle cx="17" cy="61.5" r="4" fill="#8d2929"/><circle cx="17" cy="61.5" r="1.6" fill="#fff" opacity=".6"/>`;
+    if (s === 'fitted' || p.id === 'cp-snap-logo') extra += `<circle cx="17" cy="61.5" r="4" fill="#5f7d63"/><circle cx="17" cy="61.5" r="1.6" fill="#fff" opacity=".6"/>`;
     // logo dyal l'9eddam
     const logo = p.id === 'dad-smile'
         ? `<circle cx="47" cy="44" r="7" fill="none" stroke="${c.accent}" stroke-width="1.8"/><path d="M43.5 45.5 q3.5 3.5 7 0" fill="none" stroke="${c.accent}" stroke-width="1.6" stroke-linecap="round"/>`
@@ -178,7 +178,7 @@ function vitrineArt(p) {
     if (p.image) return `<img src="${p.image}" alt="" loading="lazy">`;
     const c = VITRINE_COLORS[p.id];
     const isCap = ['snapbacks', 'fitted', 'dad', 'trucker', 'fivepanel', 'sportcap'].includes(p.section);
-    if (isCap) return _capSvg(p, c || { crown: '#151515', brim: '#151515', accent: '#8d2929' });
+    if (isCap) return _capSvg(p, c || { crown: '#151515', brim: '#151515', accent: '#5f7d63' });
     return _glassesSvg(p, c || { frame: '#151515', lens: ['#2a2a2a', '#000'] });
 }
 
@@ -222,13 +222,13 @@ function _capFront(p, c, id) {
         <ellipse cx="100" cy="${top + 1}" rx="5" ry="2.2" fill="${_shade(c.crown, -.2)}"/>
         <path d="${under}" fill="${c.under || _shade(c.brim, -.45)}"/>
         <path d="${brim}" fill="url(#${id}bg)"/>
-        ${s === 'fitted' || p.id === 'cp-snap-logo' ? '<circle cx="124" cy="86" r="4" fill="#8d2929"/>' : ''}`;
+        ${s === 'fitted' || p.id === 'cp-snap-logo' ? '<circle cx="124" cy="86" r="4" fill="#5f7d63"/>' : ''}`;
 }
 
 function wearerSvg(p) {
     const id = 'wr' + (++_vaN);
     const isCap = CAP_SECTIONS.includes(p.section);
-    const c = VITRINE_COLORS[p.id] || (isCap ? { crown: '#151515', brim: '#151515', accent: '#8d2929' } : { frame: '#151515', lens: ['#2a2a2a', '#000'] });
+    const c = VITRINE_COLORS[p.id] || (isCap ? { crown: '#151515', brim: '#151515', accent: '#5f7d63' } : { frame: '#151515', lens: ['#2a2a2a', '#000'] });
     const skin = '#c68a5e', skinD = '#a86d45';
     let product = '';
     if (isCap) product = `<g transform="translate(0 -9)">${_capFront(p, c, id)}</g>`;
@@ -245,7 +245,7 @@ function wearerSvg(p) {
         <!-- ktaf w hoodie -->
         <path d="M30 200 Q32 160 62 152 Q80 147 100 147 Q120 147 138 152 Q168 160 170 200Z" fill="url(#${id}hd)"/>
         <path d="M78 150 Q100 170 122 150" fill="none" stroke="#0b0b0d" stroke-width="6" stroke-linecap="round"/>
-        <path d="M86 160 L84 190 M114 160 L116 190" stroke="#8d2929" stroke-width="1.4" opacity=".8"/>
+        <path d="M86 160 L84 190 M114 160 L116 190" stroke="#5f7d63" stroke-width="1.4" opacity=".8"/>
         <!-- 3n9 -->
         <path d="M86 128 L114 128 L114 150 Q100 158 86 150Z" fill="${skinD}"/>
         <!-- wednin -->
