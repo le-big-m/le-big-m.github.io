@@ -739,3 +739,4 @@ main > .brand-section{padding-block:var(--s-8)!important}
 .qv-3d .showroom-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
   font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .qv-3d .showroom-hint .material-symbols-outlined{font-size:18px}
+@media (min-width:901px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
