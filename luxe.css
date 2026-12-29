@@ -505,3 +505,4 @@ main > .showroom + .section{padding-top:var(--section-y)!important}
 /* bla khtout f l'hero */
 .hero::after{display:none!important;background:none!important}
 .cabinet.lux .cabinet-inner{background:radial-gradient(ellipse 30% 55% at 22% 0%,rgba(255,232,190,.16),transparent 70%),radial-gradient(ellipse 30% 55% at 78% 0%,rgba(255,232,190,.16),transparent 70%),linear-gradient(180deg,#1e1a16,#0f0d0b)!important}
+.hero-stats,.hero-stats > *{border:0!important}
