@@ -179,8 +179,6 @@
             const isCap = ['snapbacks', 'fitted', 'dad', 'trucker', 'fivepanel', 'sportcap'].includes(p.section);
             const c = (typeof VITRINE_COLORS !== 'undefined' && VITRINE_COLORS[p.id]) || null;
             const obj = isCap ? m.buildCap(THREE, p, c) : m.buildGlasses(THREE, p, c);
-            // l'aperçu: bid w k7el
-            if (p.preview) obj.traverse(o => [].concat(o.material || []).forEach(mt => { if (mt.color) { const l = mt.color.r * .299 + mt.color.g * .587 + mt.color.b * .114; mt.color.setRGB(l, l, l); } }));
             // n-centriw l'modèle w nkebrouh 3la 9ed l'socle
             const box = new THREE.Box3().setFromObject(obj);
             const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());

@@ -749,9 +749,6 @@ main > .brand-section{padding-block:var(--s-8)!important}
 #commander{background:#f5f5f5!important}
 #commander .kicker,#commander .kicker::before,#commander .kicker::after{color:var(--ink)!important}
 #commander .kicker::before,#commander .kicker::after{background:var(--ink)!important}
-/* l'aperçu b l'bid w l'k7el */
-.preview-mode .pc-media svg,.preview-mode .product-image svg,.preview-mode .cat-art svg,.preview-mode .shelf svg,
-.preview-mode .qv-3d-fallback svg,.preview-mode .qv-thumb svg,.preview-mode .qv-wear svg{filter:grayscale(1)}
 
 /* =====================================================================
    COLOR SYSTEM — Black & White Streetwear
@@ -856,7 +853,6 @@ h2,.section-title h2{color:var(--cream)!important}
 .site-header .nav-links a,.site-header:not(.scrolled) .nav-links a{color:#111111!important;text-shadow:none!important}
 .site-header .nav-links a:hover,.site-header:not(.scrolled) .nav-links a:hover{background:#E5E5E5!important;color:#111111!important}
 .site-header .nav-links a.active,.site-header:not(.scrolled) .nav-links a.active{background:transparent!important;color:#111111!important;box-shadow:inset 0 -2px 0 var(--accent)!important}
-.preview-mode .showroom svg,.preview-mode .showroom-dots svg{filter:grayscale(1)}
 #commander{color:#111111!important}
 #commander h2,#commander .step h3,#commander .section-title h2{color:#111111!important}
 @media (max-width:860px){.site-header .nav-links,.site-header .nav-links.open{background:#F5F5F2!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 12px 24px rgba(17,17,17,.12)!important}}
