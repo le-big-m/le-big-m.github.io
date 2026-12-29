@@ -125,6 +125,7 @@ function productCard(p, bgClass, delay) {
         <li class="product-card reveal ${delay ? 'reveal-delay-' + delay : ''}" data-search="${escapeHtml(search)}">
             <button class="product-image ${p.image ? '' : 'placeholder ' + bgClass}" data-view="${escapeHtml(p.id)}" data-bg="${p.image ? '' : bgClass}" aria-label="${t('Voir')} ${escapeHtml(pName(p))}">
                 ${badgeHtml(p)}
+                ${p.spin ? '<span class="spin-chip"><span class="material-symbols-outlined">360</span>360°</span>' : ''}
                 ${productVisual(p)}
                 <span class="zoom-hint"><span class="material-symbols-outlined">zoom_in</span></span>
             </button>
@@ -151,7 +152,7 @@ function bgFor(p, i) {
 function renderHomeGrid(rootId, test, max) {
     const root = document.getElementById(rootId);
     if (!root || typeof PRODUCTS === 'undefined') return;
-    let items = PRODUCTS.filter(test);
+    let items = PRODUCTS.filter(test).sort((x, y) => (y.spin ? 1 : 0) - (x.spin ? 1 : 0));
     // caps b tswira l'ewlin, w n9te3 l 3adad kaml d star (4) bach ma tb9ach carte wa7edha
     items = items.slice(0, max);
     if (items.length > 4) items = items.slice(0, Math.floor(items.length / 4) * 4);
@@ -409,6 +410,36 @@ document.body.insertAdjacentHTML('beforeend', `
 const qv = document.getElementById('qv');
 const SECTION_LABEL = Object.fromEntries(SECTIONS.map(s => [s.section, s.title]));
 
+// ---- Viewer 360°: kaydour wa7do, w z-zaboun y9der ydourou b sbe3o (p.spin = tsawer mn kol jiha) ----
+function spinHtml(p) {
+    const alt = escapeHtml(pBrand(p) + ' ' + pName(p));
+    return `<div class="spin" data-spin aria-label="${alt} – 360°">${p.spin.map((s, i) => `<img src="${escapeHtml(s)}" alt="${i ? '' : alt}" draggable="false" style="opacity:${i ? 0 : 1}">`).join('')}<span class="spin-hint"><span class="material-symbols-outlined">360</span>${t('Glisse pour tourner')}</span></div>`;
+}
+function initSpin(root) {
+    const imgs = [...root.querySelectorAll('img')], n = imgs.length;
+    let a = 0, auto = true, drag = null, resume;
+    const smooth = k => { const x = Math.min(1, Math.max(0, (k - 0.42) / 0.16)); return x * x * (3 - 2 * x); };
+    function render() {
+        const f = ((a % n) + n) % n, i = Math.floor(f), j = (i + 1) % n, k = smooth(f - i);
+        imgs.forEach((im, x) => {
+            im.style.zIndex = x === j ? 2 : x === i ? 1 : 0;
+            im.style.opacity = x === i ? 1 : x === j ? k : 0;
+            im.style.transform = `scaleX(${1 - 0.06 * Math.sin(Math.PI * k)})`; im.style.filter = k > 0 && k < 1 ? `blur(${(Math.sin(Math.PI * k) * 1.5).toFixed(2)}px)` : "";
+        });
+    }
+    function tick() {
+        if (!root.isConnected) return;
+        if (auto) a += 0.008;
+        render();
+        requestAnimationFrame(tick);
+    }
+    root.addEventListener('pointerdown', e => { drag = { x: e.clientX, a0: a }; auto = false; clearTimeout(resume); root.setPointerCapture(e.pointerId); root.classList.add('grabbing'); });
+    root.addEventListener('pointermove', e => { if (drag) a = drag.a0 - (e.clientX - drag.x) / 110; });
+    const end = () => { if (!drag) return; drag = null; root.classList.remove('grabbing'); resume = setTimeout(() => { auto = true; }, 2500); };
+    root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end);
+    tick();
+}
+
 function openQuickView(id, bgClass) {
     const p = findProduct(id);
     if (!p) return;
@@ -417,7 +448,8 @@ function openQuickView(id, bgClass) {
     // ila ma kantch tswira: chakhsiya labsa l'produit + rasm sghir dyal l'produit
     media.innerHTML = badgeHtml(p) + (!p.image && typeof wearerSvg === 'function'
         ? `<div class="qv-wear">${wearerSvg(p)}</div><div class="qv-thumb">${vitrineArt(p)}</div><span class="qv-wear-cap">${t('Porté par notre modèle')}</span>`
-        : productVisual(p));
+        : (p.spin ? spinHtml(p) : productVisual(p)));
+    if (p.spin) initSpin(media.querySelector('[data-spin]'));
     document.getElementById('qv-body').innerHTML = `
         <span class="qv-pet">${SECTION_EMOJI[p.section] || '🛍️'} ${(IS_EN ? SECTION_TITLE_EN[p.section] : SECTION_LABEL[p.section]) || ''}</span>
         <span class="product-brand">${escapeHtml(pBrand(p))}</span>

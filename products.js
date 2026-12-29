@@ -54,6 +54,7 @@ const PRODUCTS = [
     { id: 'ft-stretch', section: 'fitted', brand: 'Stretch fit', name: 'Casquette stretch fit', meta: 'S/M · L/XL', price: null, image: 'images/caps/ft-stretch.jpg', emoji: '🧢', badge: null },
     // ---- New Era 59FIFTY (fitted) ----
     { id: 'ne-la-burgundy', section: 'fitted', brand: 'New Era 59FIFTY', name: 'LA bordeaux patch World Series 2020', meta: 'Dessous rose · Tailles 7 à 7 3/4', price: null, image: null, emoji: '🧢', badge: 'Drop' },
+    { id: 'ne-pit-steel', section: 'fitted', brand: 'New Era 59FIFTY', name: 'Pittsburgh noir « Steel City »', meta: 'Brodé tout autour · Pirate & bateau', price: null, image: 'images/caps/spin/ne-pit-steel-front.jpg', spin: ['images/caps/spin/ne-pit-steel-front.jpg', 'images/caps/spin/ne-pit-steel-left.jpg', 'images/caps/spin/ne-pit-steel-back.jpg', 'images/caps/spin/ne-pit-steel-right.jpg'], emoji: '🧢', badge: 'New' },
     { id: 'ne-ny-black', section: 'fitted', brand: 'New Era 59FIFTY', name: 'NY noir logo blanc', meta: 'Dessous rose · Tailles 7 à 7 3/4', price: null, image: 'images/caps/ne-ny-black.jpg', emoji: '🧢', badge: 'Best seller' },
     { id: 'ne-tor-maroon', section: 'fitted', brand: 'New Era 59FIFTY', name: 'Toronto bordeaux', meta: 'Dessous gris · Tailles 7 à 7 3/4', price: null, image: null, emoji: '🧢', badge: null },
     { id: 'ne-ny-brown', section: 'fitted', brand: 'New Era 59FIFTY', name: 'NY marron chocolat', meta: 'Dessous gris · Tailles 7 à 7 3/4', price: null, image: 'images/caps/ne-ny-brown.jpg', emoji: '🧢', badge: 'New' },

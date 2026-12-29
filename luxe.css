@@ -490,3 +490,15 @@ main > .showroom + .section{padding-top:var(--section-y)!important}
   .step p{margin:0!important;font-size:14px}
 }
 @media (max-width:1100px){#featured-new,#featured-best{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* ---- Viewer 360° ---- */
+.spin{position:relative;width:100%;height:100%;min-height:320px;aspect-ratio:1/1;background:#fff;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
+.spin.grabbing{cursor:grabbing}
+.spin img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain!important;pointer-events:none;mix-blend-mode:normal!important;transform-origin:50% 60%;will-change:opacity,transform}
+.spin-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:999px;background:rgba(13,12,10,.82);color:var(--lx-gold-2);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.spin-hint .material-symbols-outlined{font-size:18px;color:var(--lx-gold)}
+.spin-chip{position:absolute;right:10px;top:10px;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;
+  background:rgba(13,12,10,.85);color:var(--lx-gold);font-size:11px;font-weight:800;letter-spacing:.06em}
+.spin-chip .material-symbols-outlined{font-size:16px}
+.qv-media:has(.spin){padding:0!important;background:#fff!important}
