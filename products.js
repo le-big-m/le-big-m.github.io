@@ -21,8 +21,11 @@ const STORE = {
 };
 
 const PRODUCTS = [
-    // Le catalogue est vide pour le moment. Zid les produits hna, b had l chkel:
+    // Zid les produits hna, b had l chkel:
     // { id: 'cap-001', section: 'snapbacks', brand: '...', name: '...', meta: '...', price: null, image: 'images/caps/cap-001.jpg', badge: null },
+    { id: 'snap-c-bandana',  section: 'snapbacks', brand: 'Snapback', name: 'Snapback "C" bandana', meta: 'Gris · Bande bandana paisley · Visière simili cuir noir', price: null, image: 'images/caps/snap-c-bandana.jpg', badge: 'New' },
+    { id: 'ne-sox-roses',    section: 'fitted',    brand: 'New Era',  name: 'Chicago White Sox roses 59FIFTY', meta: 'Noir · Roses brodées · Visière plate', price: null, image: 'images/caps/ne-sox-roses.jpg', badge: 'New' },
+    { id: 'dad-dragon-gold', section: 'dad',       brand: 'Casquette', name: 'Casquette dragon doré', meta: 'Noir · Dragon doré imprimé · Visière courbée', price: null, image: 'images/caps/dad-dragon-gold.jpg', badge: 'New' },
 ];
 
 const SECTIONS = [

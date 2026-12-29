@@ -290,6 +290,8 @@ if (productsRoot && typeof PRODUCTS !== 'undefined') {
     }
 
     const chips = document.querySelectorAll('.filter-chips .chip');
+    // n-khbbiw les filtres li ma fihom 7tta produit
+    if (!PREVIEW_MODE) chips.forEach(ch => { const f = ch.dataset.filter; if (f && f !== 'all' && !PRODUCTS.some(p => p.section === f || (FAMILY[f] || []).includes(p.section))) ch.hidden = true; });
     const searchInput = document.getElementById('product-search');
     if (searchInput && /[?&]search=1/.test(location.search)) setTimeout(() => { searchInput.focus(); searchInput.scrollIntoView({ block: 'center' }); }, 150);
     const noResults = document.getElementById('no-results');

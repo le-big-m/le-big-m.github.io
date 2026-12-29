@@ -6,6 +6,9 @@
 // =====================================================================
 
 const VITRINE_COLORS = {
+    'snap-c-bandana':  { crown: '#c4c4c4', brim: '#151515', accent: '#ffffff', under: '#151515', logo: 'C' },
+    'ne-sox-roses':    { crown: '#111111', brim: '#111111', accent: '#ffffff', under: '#3a5a2a', logo: 'SOX', patch: '#c8102e' },
+    'dad-dragon-gold': { crown: '#111111', brim: '#111111', accent: '#c9a227' },
     // casquettes: crown (l'ras), brim (l'visière), accent (logo / détails)
     'cp-snap-logo':  { crown: '#151515', brim: '#151515', accent: '#8d2929' },
     'cp-snap-neon':  { crown: '#ff3d8b', brim: '#ffe14d', accent: '#111111' },
