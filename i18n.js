@@ -29,6 +29,7 @@ const UI_EN = {
     "La sélection": "The selection",
     "Les pièces du moment.": "Pieces of the moment.",
     "Le catalogue arrive bientôt.": "The catalog is coming soon.",
+    "Bientôt en vitrine": "Coming soon to the vitrine",
     "Écris-nous sur WhatsApp pour voir les modèles disponibles.": "Message us on WhatsApp to see the available styles.",
     "Catégories": "Categories",
     "La vitrine": "The vitrine",

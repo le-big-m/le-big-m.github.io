@@ -24,7 +24,7 @@
         });
         const figs = document.querySelectorAll('.store-photos figure.ph span');
         ['sh-flamingo', 'cp-snap-logo'].forEach((id, i) => {
-            const p = byId(id);
+            const p = byId(id) || { id, section: i ? 'snapbacks' : 'shields', name: '', brand: '' };   // rasm, machi produit
             if (p && figs[i]) { figs[i].innerHTML = vitrineDrawing(p); figs[i].classList.add('has-art'); }
         });
     }
@@ -85,8 +85,9 @@
     const SHOWROOM_IDS = ['cp-snap-neon', 'sh-laser', 'tr-sunset', 'rt-cateye', 'ft-crown', 'sh-flamingo', 'dad-smile', 'rt-round'];
     const stage = document.getElementById('sr-stage');
     if (!stage || typeof PRODUCTS === 'undefined') return;
-    const items = SHOWROOM_IDS.map(byId).filter(Boolean);
-    if (!items.length) return;
+    let items = SHOWROOM_IDS.map(byId).filter(Boolean);
+    if (!items.length) items = PRODUCTS.slice(0, 8);          // ila l'liste khawya: l'ewlin f l'catalogue
+    if (!items.length) { const s = document.getElementById('showroom'); if (s) s.hidden = true; return; }   // catalogue khawi
     const tr = typeof t === 'function' ? t : s => s;
     const nm = p => (typeof pName === 'function' ? pName(p) : p.name);
     const $ = id => document.getElementById(id);

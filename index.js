@@ -240,8 +240,9 @@ initCarousel();
 
 // Catégories: rasm + 3adad dyal kol famille
 document.querySelectorAll('.cat-art[data-art]').forEach(el => {
-    const p = typeof PRODUCTS !== 'undefined' && PRODUCTS.find(x => x.id === el.dataset.art);
-    if (p && typeof vitrineDrawing === 'function') el.innerHTML = vitrineDrawing(p);
+    // rasm dyal l'famille (machi produit): kayn f vitrine-art.js
+    const p = { id: el.dataset.art, section: el.dataset.section, name: '', brand: '' };
+    if (typeof vitrineDrawing === 'function') el.innerHTML = vitrineDrawing(p);
 });
 document.querySelectorAll('[data-count]').forEach(el => {
     const fam = FAMILY[el.dataset.count] || [];
@@ -274,6 +275,16 @@ if (productsRoot && typeof PRODUCTS !== 'undefined') {
                 </ul>
             </section>`;
     }).join('');
+    // catalogue khawi: message n9i, bla filtres w bla recherche
+    if (!PRODUCTS.length) {
+        productsRoot.innerHTML = `<div class="pc-empty shop-empty">
+            <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+            <strong>${t('Le catalogue arrive bientôt.')}</strong>
+            <p>${t('Écris-nous sur WhatsApp pour voir les modèles disponibles.')}</p>
+            <a class="btn-whatsapp" target="_blank" rel="noopener" href="${waLink('Salam LE BIG M 👋')}">${WA_SVG}WhatsApp</a>
+        </div>`;
+        document.querySelectorAll('.filter-chips, .filter-bar, .page-hero .search').forEach(el => { el.hidden = true; el.style.display = 'none'; });
+    }
 
     const chips = document.querySelectorAll('.filter-chips .chip');
     const searchInput = document.getElementById('product-search');
@@ -613,9 +624,10 @@ if (cabinet && shelvesRoot && typeof PRODUCTS !== 'undefined') {
         if (row.photos) { const ph = items.filter(p => p.image); if (ph.length >= 6) items = ph; }   // raf d les casquettes: ghir tsawer real
         while (items.length && items.length < 10) items = items.concat(items);   // 3mmer r-raf
         return `
-            <div class="shelf ${row.reverse ? 'reverse' : ''}" style="--speed:${row.speed}s">
+            <div class="shelf ${row.reverse ? 'reverse' : ''}${items.length ? '' : ' empty'}" style="--speed:${row.speed}s">
                 <span class="shelf-label">${t(row.label)}</span>
                 <div class="shelf-track">
+                    ${items.length ? '' : `<span class="shelf-soon">${t('Bientôt en vitrine')}</span>`}
                     ${items.map(p => itemHtml(p, false)).join('')}
                     ${items.map(p => itemHtml(p, true)).join('')}
                 </div>
