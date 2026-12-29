@@ -109,7 +109,7 @@
     $('sr-prev').addEventListener('click', () => show(idx - 1));
     $('sr-next').addEventListener('click', () => show(idx + 1));
     $('sr-view').addEventListener('click', () => { if (typeof openQuickView === 'function') openQuickView(items[idx].id); });
-    $('sr-try').addEventListener('click', () => {
+    $('sr-try') && $('sr-try').addEventListener('click', () => {
         const p = items[idx];
         import('./tryon.js?v=20261229c').then(m => m.openTryOn(p, { t: tr, name: nm(p), colors: (typeof VITRINE_COLORS !== 'undefined' && VITRINE_COLORS[p.id]) || null }));
     });
@@ -139,15 +139,15 @@
         camera.position.set(0, 1.7, 9.2);
         camera.lookAt(0, -0.05, 0);
 
-        scene.add(new THREE.HemisphereLight(0xfff4e0, 0x202024, 1.1));
-        const key = new THREE.DirectionalLight(0xfff0d6, 2.4); key.position.set(2.5, 4, 3); scene.add(key);
-        const rim = new THREE.DirectionalLight(0xd8b45a, 2.2); rim.position.set(-3, 2, -3); scene.add(rim);
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x202024, 1.1));
+        const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(2.5, 4, 3); scene.add(key);
+        const rim = new THREE.DirectionalLight(0xeae7e1, 2.2); rim.position.set(-3, 2, -3); scene.add(rim);
         const fill = new THREE.PointLight(0xffffff, 6, 12); fill.position.set(0, 1, 4); scene.add(fill);
 
         // socle dahabi
         const ped = new THREE.Group();
         const top = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.6, 0.12, 64), new THREE.MeshStandardMaterial({ color: 0x141416, roughness: 0.35, metalness: 0.4 }));
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.58, 0.025, 12, 96), new THREE.MeshStandardMaterial({ color: 0xd8b45a, roughness: 0.25, metalness: 1, emissive: 0x3a2a08 }));
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.58, 0.025, 12, 96), new THREE.MeshStandardMaterial({ color: 0x8d2929, roughness: 0.25, metalness: 1, emissive: 0x3a2a08 }));
         ring.rotation.x = Math.PI / 2; ring.position.y = 0.06;
         const base = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.75, 0.5, 64), new THREE.MeshStandardMaterial({ color: 0x0c0c0e, roughness: 0.6, metalness: 0.2 }));
         base.position.y = -0.31;

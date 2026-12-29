@@ -148,6 +148,10 @@ function bgFor(p, i) {
     return sec ? sec.bg[i % sec.bg.length] : 'bg-1';
 }
 
+// 2 familles: lunettes w casquettes (produits.html#shades / #caps)
+const SHADE_SECTIONS = ['shields', 'retro', 'sport'];
+const FAMILY = { shades: SHADE_SECTIONS, caps: (typeof SECTIONS !== 'undefined' ? SECTIONS.map(s => s.section) : []).filter(s => !SHADE_SECTIONS.includes(s)) };
+
 // Page l'ewla: Nouveautés (badge New/Drop) w Best sellers (badge Best seller), 8 w 4 produits
 function renderHomeGrid(rootId, test, max) {
     const root = document.getElementById(rootId);
@@ -161,6 +165,89 @@ function renderHomeGrid(rootId, test, max) {
 }
 renderHomeGrid('featured-new', p => p.badge === 'New' || p.badge === 'Drop', 8);
 renderHomeGrid('featured-best', p => p.badge === 'Best seller', 4);
+
+// ---------------------------------------------------------------------
+//  Carousel dyal page l'ewla: kaydour wa7do mn l'imin l l'isser, bla 9a6ta.
+//  Les produits kayjiw mn PRODUCTS (b tswira l'ewlin). Ila kan l'catalogue
+//  khawi, kayban "Le catalogue arrive bientôt" (#pc-empty).
+// ---------------------------------------------------------------------
+function carouselCard(p, i, clone) {
+    const tab = clone ? ' tabindex="-1"' : '';
+    const price = p.price == null ? `<span class="pc-price muted">${t('Prix sur')} WhatsApp</span>` : `<span class="pc-price">${p.price} ${STORE.currency}</span>`;
+    return `<li class="pc-card"${clone ? ' aria-hidden="true"' : ''}>
+        <button class="pc-media ${p.image ? '' : 'placeholder ' + bgFor(p, i)}" type="button" data-view="${escapeHtml(p.id)}"${tab} aria-label="${t('Voir')} ${escapeHtml(pName(p))}">
+            ${badgeHtml(p)}${productVisual(p)}
+        </button>
+        <span class="pc-brand">${escapeHtml(pBrand(p))}</span>
+        <button class="pc-name" type="button" data-view="${escapeHtml(p.id)}"${tab}>${escapeHtml(pName(p))}</button>
+        ${price}
+    </li>`;
+}
+function initCarousel() {
+    const box = document.getElementById('pc'), track = document.getElementById('pc-track');
+    if (!box || !track) return;
+    const list = typeof PRODUCTS !== 'undefined' ? PRODUCTS.slice() : [];
+    if (!list.length) {
+        box.hidden = true;
+        const empty = document.getElementById('pc-empty');
+        if (empty) empty.hidden = false;
+        return;
+    }
+    // tsawer l'7a9i9iyin l'ewlin, mn ba3d les dessins; max 16 bach ykoun khfif
+    const items = list.filter(p => p.image).concat(list.filter(p => !p.image)).slice(0, 16);
+    const one = items.map((p, i) => carouselCard(p, i, false)).join('');
+    track.innerHTML = one + items.map((p, i) => carouselCard(p, i, true)).join('');
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;                       // bla 7araka: z-zaboun kaydour b sbe3o
+    const SPEED = 32;                         // px f t-tanya
+    let pos = box.scrollLeft, last = 0, paused = false, resumeT = 0, half = 0;
+    const n = items.length;
+    const measure = () => { const c = track.children; half = c[n] ? c[n].offsetLeft - c[0].offsetLeft : track.scrollWidth / 2; };
+    measure();
+    window.addEventListener('resize', measure);
+    track.querySelectorAll('img').forEach(im => im.complete || im.addEventListener('load', measure, { once: true }));
+
+    const pause = () => { paused = true; clearTimeout(resumeT); };
+    const resume = (ms) => { clearTimeout(resumeT); resumeT = setTimeout(() => { pos = box.scrollLeft; paused = false; }, ms); };
+    box.addEventListener('mouseenter', pause);
+    box.addEventListener('mouseleave', () => resume(300));
+    box.addEventListener('focusin', pause);
+    box.addEventListener('focusout', () => resume(600));
+    box.addEventListener('touchstart', pause, { passive: true });
+    box.addEventListener('touchend', () => resume(2200), { passive: true });
+    box.addEventListener('wheel', () => { pause(); resume(1800); }, { passive: true });
+    // ila z-zaboun dar scroll b sbe3o, n9adou l'loop bla 9a6ta
+    box.addEventListener('scroll', () => {
+        if (!paused || !half) return;
+        if (box.scrollLeft >= half) box.scrollLeft -= half;
+        else if (box.scrollLeft <= 0) box.scrollLeft += half;
+    }, { passive: true });
+
+    function step(now) {
+        const dt = last ? Math.min(64, now - last) : 0;
+        last = now;
+        if (!paused && half && !document.hidden) {
+            pos += SPEED * dt / 1000;
+            if (pos >= half) pos -= half;
+            box.scrollLeft = pos;
+        }
+        requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+}
+initCarousel();
+
+// Catégories: rasm + 3adad dyal kol famille
+document.querySelectorAll('.cat-art[data-art]').forEach(el => {
+    const p = typeof PRODUCTS !== 'undefined' && PRODUCTS.find(x => x.id === el.dataset.art);
+    if (p && typeof vitrineDrawing === 'function') el.innerHTML = vitrineDrawing(p);
+});
+document.querySelectorAll('[data-count]').forEach(el => {
+    const fam = FAMILY[el.dataset.count] || [];
+    const n = typeof PRODUCTS !== 'undefined' ? PRODUCTS.filter(p => fam.includes(p.section)).length : 0;
+    el.textContent = n ? `${n} ${t('produits')}` : '';
+});
 
 // Full catalogue (products page)
 const productsRoot = document.getElementById('products');
@@ -190,6 +277,7 @@ if (productsRoot && typeof PRODUCTS !== 'undefined') {
 
     const chips = document.querySelectorAll('.filter-chips .chip');
     const searchInput = document.getElementById('product-search');
+    if (searchInput && /[?&]search=1/.test(location.search)) setTimeout(() => { searchInput.focus(); searchInput.scrollIntoView({ block: 'center' }); }, 150);
     const noResults = document.getElementById('no-results');
     let currentFilter = 'all';
 
@@ -198,7 +286,7 @@ if (productsRoot && typeof PRODUCTS !== 'undefined') {
         let visibleTotal = 0;
 
         document.querySelectorAll('.product-section').forEach(section => {
-            const secOk = currentFilter === 'all' || section.dataset.section === currentFilter;
+            const secOk = currentFilter === 'all' || section.dataset.section === currentFilter || (FAMILY[currentFilter] || []).includes(section.dataset.section);
             let visibleInSection = 0;
 
             section.querySelectorAll('.product-card:not(.ask-card)').forEach(card => {
@@ -235,6 +323,13 @@ if (productsRoot && typeof PRODUCTS !== 'undefined') {
     const hashFilter = location.hash.replace('#', '');
     const hashChip = document.querySelector(`.filter-chips .chip[data-filter="${hashFilter}"]`);
     if (hashChip) hashChip.click();
+    else if (FAMILY[hashFilter]) { chips.forEach(c => c.classList.remove('active')); currentFilter = hashFilter; applyFilters(); }
+    window.addEventListener('hashchange', () => {
+        const h = location.hash.replace('#', '');
+        const c = document.querySelector(`.filter-chips .chip[data-filter=""]`);
+        if (c) c.click();
+        else if (FAMILY[h]) { chips.forEach(x => x.classList.remove('active')); currentFilter = h; applyFilters(); }
+    });
 }
 
 observeReveals(document);
