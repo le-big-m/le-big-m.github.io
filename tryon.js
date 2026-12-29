@@ -36,7 +36,7 @@ export function loadLibs() {
 //  Les modèles 3D (unité = l'masafa bin jouj 3iyoun, d)
 // ---------------------------------------------------------------------
 export function buildCap(THREE, p, c) {
-    c = c || { crown: '#151515', brim: '#151515', accent: '#d4af37' };
+    c = c || { crown: '#151515', brim: '#151515', accent: '#8d2929' };
     const g = new THREE.Group();
     const s = p.section;
     const low = s === 'dad' || s === 'fivepanel';
@@ -133,7 +133,7 @@ export function buildCap(THREE, p, c) {
     }
 
     if (s === 'fitted' || p.id === 'cp-snap-logo') {
-        const st = new THREE.Mesh(new THREE.CircleGeometry(0.07, 24), new THREE.MeshStandardMaterial({ color: '#d4af37', metalness: 0.6, roughness: 0.3 }));
+        const st = new THREE.Mesh(new THREE.CircleGeometry(0.07, 24), new THREE.MeshStandardMaterial({ color: '#8d2929', metalness: 0.6, roughness: 0.3 }));
         st.rotation.x = -Math.PI / 2; st.position.set(0.32, 0.03, 1.0);
         g.add(st);
     }
@@ -391,7 +391,7 @@ export async function openTryOn(p, opts) {
         x.drawImage(canvas, 0, 0, W, H);
         x.setTransform(1, 0, 0, 1, 0, 0);
         x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(0, H - 54, W, 54);
-        x.fillStyle = '#f3e5c8'; x.font = '600 22px sans-serif'; x.fillText('LE BIG M · ' + opts.name, 20, H - 20);
+        x.fillStyle = '#eae7e1'; x.font = '600 22px sans-serif'; x.fillText('LE BIG M · ' + opts.name, 20, H - 20);
         const a = document.createElement('a');
         a.download = 'le-big-m-essayage.png';
         a.href = out.toDataURL('image/png');
