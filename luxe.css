@@ -502,3 +502,6 @@ main > .showroom + .section{padding-top:var(--section-y)!important}
   background:rgba(13,12,10,.85);color:var(--lx-gold);font-size:11px;font-weight:800;letter-spacing:.06em}
 .spin-chip .material-symbols-outlined{font-size:16px}
 .qv-media:has(.spin){padding:0!important;background:#fff!important}
+/* bla khtout f l'hero */
+.hero::after{display:none!important;background:none!important}
+.cabinet.lux .cabinet-inner{background:radial-gradient(ellipse 30% 55% at 22% 0%,rgba(255,232,190,.16),transparent 70%),radial-gradient(ellipse 30% 55% at 78% 0%,rgba(255,232,190,.16),transparent 70%),linear-gradient(180deg,#1e1a16,#0f0d0b)!important}
