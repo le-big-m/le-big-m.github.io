@@ -199,12 +199,25 @@ function initCarousel() {
     if (typeof PREVIEW_MODE !== 'undefined' && PREVIEW_MODE) { const c = items.filter(p => !SHADE_SECTIONS.includes(p.section)), s = items.filter(p => SHADE_SECTIONS.includes(p.section)); items = []; while (c.length || s.length) { if (c.length) items.push(c.shift()); if (s.length) items.push(s.shift()); } }
     items = items.slice(0, 16);
     const one = items.map((p, i) => carouselCard(p, i, false)).join('');
-    track.innerHTML = one + items.map((p, i) => carouselCard(p, i, true)).join('');
+    const dup = items.map((p, i) => carouselCard(p, i, true)).join('');
+    track.innerHTML = one + dup;
+    // loop infinie: nzido copies 7tta l'scroll y9der ydouz set kamel + 3ard l'écran
+    // (b 9lil d les produits, jouj copies ma kaykfiwch f écran 3rid → kan kaywqef f l'akhir)
+    let cards = [...track.children];
+    const fill = () => {
+        const c0 = track.children[0], c1 = track.children[items.length];
+        const setW = c1 ? c1.offsetLeft - c0.offsetLeft : 0;
+        if (!setW) return;
+        let guard = 0;
+        while (track.scrollWidth - box.clientWidth < setW + 40 && guard++ < 20) track.insertAdjacentHTML('beforeend', dup);
+        if (guard) cards = [...track.children];
+    };
+    fill();
 
     // ---- effet "vague": les cartes kaytl3o w kayhbto b7al mouja w homa ydouzou,
     //      b loun kamel (bla ma ybhtou). Mrtbet b blasa dyal l'carte, donc kaytbe3 7tta l'scroll b sbe3. ----
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cards = [...track.children];
+
     const WAVE = reduce ? 0 : 14;             // ch7al katl3 l'carte (px)
     const wave = () => {
         const w = box.clientWidth, sl = box.scrollLeft;
@@ -219,7 +232,7 @@ function initCarousel() {
     box.classList.add('pc-wave');
     wave();
     box.addEventListener('scroll', wave, { passive: true });
-    window.addEventListener('resize', wave);
+    window.addEventListener('resize', () => { fill(); wave(); });
 
     if (reduce) return;                       // bla 7araka: z-zaboun kaydour b sbe3o
     const SPEED = 32;                         // px f t-tanya
@@ -230,7 +243,7 @@ function initCarousel() {
     const measure = () => { const c = track.children; half = c[n] ? c[n].offsetLeft - c[0].offsetLeft : track.scrollWidth / 2; };
     measure();
     window.addEventListener('resize', measure);
-    track.querySelectorAll('img').forEach(im => im.complete || im.addEventListener('load', measure, { once: true }));
+    track.querySelectorAll('img').forEach(im => im.complete || im.addEventListener('load', () => { fill(); measure(); }, { once: true }));
 
     // souris fou9 l'carousel: kayt9ell 7tta ywqef; mnin katkhrj: kayrj3 direct (kayzid f l'vitesse b chwiya)
     box.addEventListener('mouseenter', () => { target = 0; });
