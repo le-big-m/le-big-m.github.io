@@ -201,49 +201,50 @@ function initCarousel() {
     const one = items.map((p, i) => carouselCard(p, i, false)).join('');
     track.innerHTML = one + items.map((p, i) => carouselCard(p, i, true)).join('');
 
-    // ---- courbe 3D: l'carte f l'wost kbira w 9damek, les jnab kaymilou w kaysghro ----
+    // ---- effet "vague": les cartes kaytl3o w kayhbto b7al mouja w homa ydouzou,
+    //      b loun kamel (bla ma ybhtou). Mrtbet b blasa dyal l'carte, donc kaytbe3 7tta l'scroll b sbe3. ----
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cards = [...track.children];
-    const curve = () => {
-        const mid0 = box.clientWidth / 2, sl = box.scrollLeft;
-        if (!mid0) return;
+    const WAVE = reduce ? 0 : 14;             // ch7al katl3 l'carte (px)
+    const wave = () => {
+        const w = box.clientWidth, sl = box.scrollLeft;
+        if (!w) return;
         for (const c of cards) {
-            const mid = c.offsetLeft + c.offsetWidth / 2 - sl;           // l'wost dyal l'carte f l'box
-            const d = Math.max(-1.6, Math.min(1.6, (mid - mid0) / mid0)); // -1 lisser, 0 wost, 1 limin
-            if (Math.abs(d) > 1.55) { c.style.visibility = 'hidden'; continue; }
-            const a = Math.min(1, Math.abs(d));
-            c.style.visibility = '';
-            c.style.transform = `perspective(1000px) translateY(${(a * a * 18).toFixed(1)}px) rotateY(${(-d * 32).toFixed(2)}deg) scale(${(1 - a * 0.16).toFixed(3)})`;
-            c.style.opacity = (1 - a * 0.35).toFixed(3);
-            c.style.zIndex = String(100 - Math.round(a * 50));
+            const mid = c.offsetLeft + c.offsetWidth / 2 - sl;      // blasa dyal l'carte f l'box
+            if (mid < -c.offsetWidth || mid > w + c.offsetWidth) continue;
+            const ph = (mid / w) * Math.PI * 2;                     // mouja wa7da kamla f l'3ard
+            c.style.transform = `translateY(${(Math.sin(ph) * WAVE).toFixed(1)}px) rotate(${(Math.cos(ph) * 1.6).toFixed(2)}deg)`;
         }
     };
-    box.classList.add('pc-curve');
-    curve();
-    box.addEventListener('scroll', curve, { passive: true });
-    window.addEventListener('resize', curve);
+    box.classList.add('pc-wave');
+    wave();
+    box.addEventListener('scroll', wave, { passive: true });
+    window.addEventListener('resize', wave);
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;                       // bla 7araka: z-zaboun kaydour b sbe3o
     const SPEED = 32;                         // px f t-tanya
-    let pos = box.scrollLeft, last = 0, paused = false, resumeT = 0, half = 0;
+    let pos = box.scrollLeft, last = 0, half = 0;
+    let v = SPEED, target = SPEED;            // l'vitesse kat9rrab b chwiya l target (bla 9at3a)
+    let hold = false, holdT = 0;              // hold = z-zaboun kaydour b sbe3o (touch / wheel)
     const n = items.length;
     const measure = () => { const c = track.children; half = c[n] ? c[n].offsetLeft - c[0].offsetLeft : track.scrollWidth / 2; };
     measure();
     window.addEventListener('resize', measure);
     track.querySelectorAll('img').forEach(im => im.complete || im.addEventListener('load', measure, { once: true }));
 
-    const pause = () => { paused = true; clearTimeout(resumeT); };
-    const resume = (ms) => { clearTimeout(resumeT); resumeT = setTimeout(() => { pos = box.scrollLeft; paused = false; }, ms); };
-    box.addEventListener('mouseenter', pause);
-    box.addEventListener('mouseleave', () => resume(300));
-    box.addEventListener('focusin', pause);
-    box.addEventListener('focusout', () => resume(600));
-    box.addEventListener('touchstart', pause, { passive: true });
-    box.addEventListener('touchend', () => resume(2200), { passive: true });
-    box.addEventListener('wheel', () => { pause(); resume(1800); }, { passive: true });
+    // souris fou9 l'carousel: kayt9ell 7tta ywqef; mnin katkhrj: kayrj3 direct (kayzid f l'vitesse b chwiya)
+    box.addEventListener('mouseenter', () => { target = 0; });
+    box.addEventListener('mouseleave', () => { target = SPEED; });
+    box.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) target = 0; });
+    box.addEventListener('focusout', () => { target = SPEED; });
+    const grab = ms => { hold = true; clearTimeout(holdT); if (ms) holdT = setTimeout(release, ms); };
+    const release = () => { hold = false; pos = box.scrollLeft; v = 0; };
+    box.addEventListener('touchstart', () => grab(0), { passive: true });
+    box.addEventListener('touchend', () => grab(900), { passive: true });
+    box.addEventListener('wheel', () => grab(700), { passive: true });
     // ila z-zaboun dar scroll b sbe3o, n9adou l'loop bla 9a6ta
     box.addEventListener('scroll', () => {
-        if (!paused || !half) return;
+        if (!hold || !half) return;
         if (box.scrollLeft >= half) box.scrollLeft -= half;
         else if (box.scrollLeft <= 0) box.scrollLeft += half;
     }, { passive: true });
@@ -251,10 +252,13 @@ function initCarousel() {
     function step(now) {
         const dt = last ? Math.min(64, now - last) : 0;
         last = now;
-        if (!paused && half && !document.hidden) {
-            pos += SPEED * dt / 1000;
-            if (pos >= half) pos -= half;
-            box.scrollLeft = pos;
+        if (!hold && half && !document.hidden) {
+            v += (target - v) * Math.min(1, dt / 220);           // ~0.4s bach yt9ell / yrje3
+            if (v > 0.05) {
+                pos += v * dt / 1000;
+                if (pos >= half) pos -= half;
+                box.scrollLeft = pos;
+            } else pos = box.scrollLeft;
         }
         requestAnimationFrame(step);
     }

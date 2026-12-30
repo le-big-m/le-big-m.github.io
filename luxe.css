@@ -884,3 +884,9 @@ h2,.section-title h2{color:var(--cream)!important}
 /* ---- carousel: courbe 3D (index.js → curve) ---- */
 #pc.pc-curve{position:relative;padding-block:14px 30px}
 #pc.pc-curve .pc-card{transform-origin:50% 50%;will-change:transform,opacity;backface-visibility:hidden}
+/* ---- carousel: vague + hover (bla ma ybhtou) ---- */
+#pc.pc-wave{position:relative;padding-block:22px 30px}
+#pc.pc-wave .pc-card{will-change:transform;opacity:1!important}
+#pc.pc-wave .pc-media{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+#pc.pc-wave .pc-card:hover .pc-media,#pc.pc-wave .pc-card:focus-within .pc-media{transform:translateY(-8px) scale(1.04);box-shadow:0 18px 34px -14px rgba(17,17,17,.45)}
+@media (prefers-reduced-motion: reduce){#pc.pc-wave .pc-media{transition:none}}
