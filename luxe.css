@@ -890,3 +890,5 @@ h2,.section-title h2{color:var(--cream)!important}
 #pc.pc-wave .pc-media{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 #pc.pc-wave .pc-card:hover .pc-media,#pc.pc-wave .pc-card:focus-within .pc-media{transform:translateY(-8px) scale(1.04);box-shadow:0 18px 34px -14px rgba(17,17,17,.45)}
 @media (prefers-reduced-motion: reduce){#pc.pc-wave .pc-media{transition:none}}
+.spin:has(img[src*="/spin/ne-pirates-steel-city/"]){background:#0f1012}
+.spin img[src*="/spin/ne-pirates-steel-city/"]{object-fit:cover!important;max-height:none!important}

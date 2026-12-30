@@ -25,6 +25,7 @@ const PRODUCTS = [
     // { id: 'cap-001', section: 'snapbacks', brand: '...', name: '...', meta: '...', price: null, image: 'images/caps/cap-001.jpg', badge: null },
     { id: 'snap-c-bandana',  section: 'snapbacks', brand: 'Snapback', name: 'Snapback "C" bandana', meta: 'Gris · Bande bandana paisley · Visière simili cuir noir', price: null, image: 'images/caps/snap-c-bandana.jpg', badge: 'New' },
     { id: 'ne-sox-roses',    section: 'fitted',    brand: 'New Era',  name: 'Chicago White Sox roses 59FIFTY', meta: 'Noir · Roses brodées · Visière plate', price: null, image: 'images/caps/ne-sox-roses.jpg', badge: 'New' },
+    { id: 'ne-pirates-steel-city', section: 'fitted', brand: 'New Era', name: 'Pittsburgh Pirates "Steel City" 59FIFTY', meta: 'Noir · Squelette pirate brodé · Visière plate', price: null, image: 'images/caps/ne-pirates-steel-city.jpg', spin: Array.from({ length: 36 }, (_, i) => `images/caps/spin/ne-pirates-steel-city/${String(i + 1).padStart(2, '0')}.jpg?v=2`), badge: 'New' },
     { id: 'dad-dragon-gold', section: 'dad',       brand: 'Casquette', name: 'Casquette dragon doré', meta: 'Noir · Dragon doré imprimé · Visière courbée', price: null, image: 'images/caps/dad-dragon-gold.jpg', badge: 'New' },
 ];
 

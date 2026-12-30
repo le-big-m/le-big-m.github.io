@@ -210,7 +210,7 @@ function pBrand(p) { return IS_EN ? (BRAND_EN[p.brand] || p.brand) : p.brand; }
 //  Smiyat dyal les produits
 // ---------------------------------------------------------------------
 const NAME_EN = {
-    'snap-c-bandana': 'Snapback "C" bandana', 'ne-sox-roses': 'Chicago White Sox roses 59FIFTY', 'dad-dragon-gold': 'Gold dragon cap',
+    'snap-c-bandana': 'Snapback "C" bandana', 'ne-sox-roses': 'Chicago White Sox roses 59FIFTY', 'ne-pirates-steel-city': 'Pittsburgh Pirates "Steel City" 59FIFTY', 'dad-dragon-gold': 'Gold dragon cap',
     'sh-flamingo': 'Shield "Flamingo" pink mirror lenses',
     'sh-laser': 'Shield "Laser" rainbow lenses',
     'sh-midnight': 'Shield "Midnight" matte black',
@@ -273,7 +273,7 @@ const META_EN = {
     "Dessous bleu ciel": "Sky-blue undervisor", "Visière marron": "Brown visor", "Brodé 3D": "3D embroidery", "S/M": "S/M", "L/XL": "L/XL",
     "Boucle métal": "Metal buckle", "Beige": "Beige", "Marron": "Brown", "Légère": "Lightweight",
     "Séchage rapide": "Quick-dry", "Plusieurs motifs": "Several prints", "Visière plate": "Flat brim",
-    "Gris": "Grey", "Noir": "Black", "Bande bandana paisley": "Paisley bandana band", "Visière simili cuir noir": "Black faux-leather brim", "Roses brodées": "Embroidered roses", "Dragon doré imprimé": "Gold dragon print", "Visière courbée": "Curved brim",
+    "Gris": "Grey", "Noir": "Black", "Bande bandana paisley": "Paisley bandana band", "Visière simili cuir noir": "Black faux-leather brim", "Roses brodées": "Embroidered roses", "Squelette pirate brodé": "Embroidered pirate skeleton", "Dragon doré imprimé": "Gold dragon print", "Visière courbée": "Curved brim",
     "Respirante": "Breathable", "Anti-transpiration": "Sweat-wicking", "Visible la nuit": "Visible at night"
 };
 function pMeta(p) {
