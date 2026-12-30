@@ -201,6 +201,27 @@ function initCarousel() {
     const one = items.map((p, i) => carouselCard(p, i, false)).join('');
     track.innerHTML = one + items.map((p, i) => carouselCard(p, i, true)).join('');
 
+    // ---- courbe 3D: l'carte f l'wost kbira w 9damek, les jnab kaymilou w kaysghro ----
+    const cards = [...track.children];
+    const curve = () => {
+        const mid0 = box.clientWidth / 2, sl = box.scrollLeft;
+        if (!mid0) return;
+        for (const c of cards) {
+            const mid = c.offsetLeft + c.offsetWidth / 2 - sl;           // l'wost dyal l'carte f l'box
+            const d = Math.max(-1.6, Math.min(1.6, (mid - mid0) / mid0)); // -1 lisser, 0 wost, 1 limin
+            if (Math.abs(d) > 1.55) { c.style.visibility = 'hidden'; continue; }
+            const a = Math.min(1, Math.abs(d));
+            c.style.visibility = '';
+            c.style.transform = `perspective(1000px) translateY(${(a * a * 18).toFixed(1)}px) rotateY(${(-d * 32).toFixed(2)}deg) scale(${(1 - a * 0.16).toFixed(3)})`;
+            c.style.opacity = (1 - a * 0.35).toFixed(3);
+            c.style.zIndex = String(100 - Math.round(a * 50));
+        }
+    };
+    box.classList.add('pc-curve');
+    curve();
+    box.addEventListener('scroll', curve, { passive: true });
+    window.addEventListener('resize', curve);
+
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;                       // bla 7araka: z-zaboun kaydour b sbe3o
     const SPEED = 32;                         // px f t-tanya
